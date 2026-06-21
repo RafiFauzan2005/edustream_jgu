@@ -176,18 +176,6 @@ const recentSection = document.getElementById("recent-section");
 const allSection = document.getElementById("all-section");
 const noResults = document.getElementById("no-results");
 
-// Modals DOM
-const videoModal = document.getElementById("video-modal");
-const videoPlayer = document.getElementById("modal-video-player");
-const modalTitle = document.getElementById("modal-title");
-const modalLecturer = document.getElementById("modal-lecturer");
-const modalDescription = document.getElementById("modal-description");
-const modalCategory = document.getElementById("modal-category");
-const modalResolution = document.getElementById("modal-resolution");
-const modalFormat = document.getElementById("modal-format");
-const modalDuration = document.getElementById("modal-duration");
-const closeModalBtn = document.getElementById("close-modal");
-
 // Login Modal DOM
 const loginModal = document.getElementById("login-modal");
 const loginBtn = document.getElementById("login-btn");
@@ -306,7 +294,7 @@ function renderVideos() {
 // Generate HTML string for individual video card
 function createVideoCardHTML(video) {
   return `
-    <div onclick="openVideoPlayer(${video.id})" class="video-card bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer relative">
+    <a href="watch.html?id=${video.id}&v=2" class="video-card bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer relative">
       <!-- Thumbnail Wrapper -->
       <div class="thumbnail-wrapper relative pt-[56.25%] bg-slate-900">
         <img src="${video.thumbnail}" alt="${video.title}" class="thumbnail-img absolute inset-0 w-full h-full object-cover">
@@ -358,43 +346,8 @@ function createVideoCardHTML(video) {
           </span>
         </div>
       </div>
-    </div>
+    </a>
   `;
-}
-
-// Open Video Player Modal
-function openVideoPlayer(id) {
-  const video = videos.find(v => v.id === id);
-  if (!video) return;
-
-  // Set modal details
-  modalTitle.textContent = video.title;
-  modalLecturer.textContent = video.lecturer;
-  modalDescription.textContent = video.description;
-  modalCategory.textContent = video.category;
-  modalResolution.textContent = video.resolution;
-  modalFormat.textContent = video.format;
-  modalDuration.textContent = video.duration;
-  
-  // Set video source
-  videoPlayer.src = video.videoUrl;
-  
-  // Open modal
-  videoModal.classList.remove("hidden");
-  setTimeout(() => {
-    videoModal.classList.add("modal-active");
-    videoPlayer.play().catch(e => console.log("Auto play prevented:", e));
-  }, 50);
-}
-
-// Close Video Player Modal
-function closeVideoPlayer() {
-  videoPlayer.pause();
-  videoPlayer.src = "";
-  videoModal.classList.remove("modal-active");
-  setTimeout(() => {
-    videoModal.classList.add("hidden");
-  }, 300);
 }
 
 // Show Toast message
@@ -448,15 +401,7 @@ function setupEventListeners() {
     showToast("Filters has been reset successfully!");
   });
 
-  // Close modals clicking cross button
-  closeModalBtn.addEventListener("click", closeVideoPlayer);
-  
-  // Close modals clicking outside container
-  videoModal.addEventListener("click", (e) => {
-    if (e.target === videoModal) {
-      closeVideoPlayer();
-    }
-  });
+
 
   // Login Modal Events
   loginBtn.addEventListener("click", () => {

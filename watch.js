@@ -1,0 +1,405 @@
+// JGU Video Watch Page Logic
+const videos = [
+  {
+    id: 1,
+    title: "Pengantar Multimedia System",
+    lecturer: "Dr. Andi",
+    category: "Multimedia System",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "15:20",
+    thumbnail: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    description: "Pertemuan perdana mata kuliah Sistem Multimedia. Membahas fundamental dari teks, audio, gambar, video, dan bagaimana elemen tersebut diintegrasikan dalam sistem digital modern serta tantangan transmisi datanya."
+  },
+  {
+    id: 2,
+    title: "Kompresi Audio & Video",
+    lecturer: "Prof. Sarah",
+    category: "Multimedia System",
+    format: "WebM",
+    resolution: "720p",
+    duration: "22:45",
+    thumbnail: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    description: "Mempelajari algoritma kompresi lossless dan lossy pada file audio dan video, termasuk penjelasan format standar seperti MP3, AAC, H.264, H.265, dan WebM serta teknik encoding bandwidth-efficient."
+  },
+  {
+    id: 3,
+    title: "Machine Learning Basics",
+    lecturer: "Dr. Budi",
+    category: "Artificial Intelligence",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "30:10",
+    thumbnail: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    description: "Pengantar dasar Artificial Intelligence dengan fokus pada Machine Learning. Menjelaskan perbedaan Supervised, Unsupervised, dan Reinforcement Learning, serta contoh penerapannya dalam kehidupan sehari-hari."
+  },
+  {
+    id: 4,
+    title: "Neural Networks Deep Dive",
+    lecturer: "Dr. Budi",
+    category: "Artificial Intelligence",
+    format: "MKV",
+    resolution: "4K",
+    duration: "45:30",
+    thumbnail: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    description: "Pembahasan mendalam mengenai Artificial Neural Networks (ANN). Menelusuri proses feedforward, backpropagation, activation functions, optimasi loss, dan implementasi arsitektur multi-layer perceptron."
+  },
+  {
+    id: 5,
+    title: "Relational Database Design",
+    lecturer: "Ms. Dewi",
+    category: "Database System",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "20:15",
+    thumbnail: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    description: "Panduan praktis merancang database relasional yang efisien. Membahas Entity-Relationship Diagram (ERD), normalisasi 1NF, 2NF, 3NF, BCNF, serta cara merancang primary keys dan foreign keys yang optimal."
+  },
+  {
+    id: 6,
+    title: "NoSQL & Big Data Concepts",
+    lecturer: "Mr. Eka",
+    category: "Database System",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "18:00",
+    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    description: "Mempelajari karakteristik arsitektur NoSQL (Document-based, Key-Value, Column-family, Graph) dan bagaimana sistem Big Data memanfaatkan database non-relasional untuk penanganan volume data berskala besar."
+  },
+  {
+    id: 7,
+    title: "React.js Fundamentals",
+    lecturer: "Mr. Fajar",
+    category: "Web Programming",
+    format: "WebM",
+    resolution: "1080p",
+    duration: "35:20",
+    thumbnail: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    description: "Pengenalan React.js sebagai framework modern web. Mempelajari konsep JSX, Components, Props, State, React Hooks (useState & useEffect), serta cara merancang UI web yang dinamis dan responsive."
+  },
+  {
+    id: 8,
+    title: "RESTful API & Node.js",
+    lecturer: "Ms. Gina",
+    category: "Web Programming",
+    format: "MP4",
+    resolution: "720p",
+    duration: "28:45",
+    thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    description: "Mempelajari cara membangun backend service menggunakan Node.js dan Express framework. Membahas arsitektur REST, routing, middleware, request/response cycle, serta integrasi database."
+  },
+  {
+    id: 9,
+    title: "OSI Model & TCP/IP",
+    lecturer: "Dr. Hadi",
+    category: "Computer Network",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "25:30",
+    thumbnail: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    description: "Membedah arsitektur jaringan komputer menggunakan model referensi 7-Layer OSI and model praktis TCP/IP stack. Membahas fungsi masing-masing layer serta protokol utama seperti IP, TCP, UDP, dan HTTP."
+  },
+  {
+    id: 10,
+    title: "Subnetting & Routing",
+    lecturer: "Dr. Hadi",
+    category: "Computer Network",
+    format: "AVI",
+    resolution: "480p",
+    duration: "19:10",
+    thumbnail: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    description: "Latihan praktis membagi jaringan komputer menggunakan teknik subnetting Classless Inter-Domain Routing (CIDR) dan Variable Length Subnet Mask (VLSM), serta prinsip static & dynamic routing."
+  },
+  {
+    id: 11,
+    title: "Process Management & Threads",
+    lecturer: "Prof. Ira",
+    category: "Operating System",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "33:00",
+    thumbnail: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    description: "Membahas bagaimana Sistem Operasi menjadwalkan proses dan threads pada CPU. Menelusuri algoritma penjadwalan (FIFO, SJF, Round Robin), concurrency issues, race conditions, dan deadlock."
+  },
+  {
+    id: 12,
+    title: "Memory Allocation & Virtual Memory",
+    lecturer: "Prof. Ira",
+    category: "Operating System",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "26:40",
+    thumbnail: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    description: "Membedah manajemen memori fisik oleh Sistem Operasi, konsep Virtual Memory, paging, segmentasi, fragmentasi internal/eksternal, serta algoritma page replacement seperti LRU dan FIFO."
+  }
+];
+
+// Active Video State
+let activeVideo = null;
+let videoComments = [];
+
+// DOM Elements
+const videoPlayer = document.getElementById("video-player");
+const videoTitle = document.getElementById("video-title");
+const videoLecturer = document.getElementById("video-lecturer");
+const videoCategory = document.getElementById("video-category");
+const videoResolution = document.getElementById("video-resolution");
+const videoFormat = document.getElementById("video-format");
+const videoDuration = document.getElementById("video-duration");
+const videoDescription = document.getElementById("video-description");
+const videoYear = document.getElementById("video-year");
+
+// Comments Elements
+const commentForm = document.getElementById("comment-form");
+const commentTextInput = document.getElementById("comment-text");
+const commentsList = document.getElementById("comments-list");
+const commentsCountBadge = document.getElementById("comments-title-text");
+
+// Related Container
+const relatedContainer = document.getElementById("related-container");
+
+// Login DOM
+const loginModal = document.getElementById("login-modal");
+const loginBtn = document.getElementById("login-btn");
+const closeLoginBtn = document.getElementById("close-login");
+const loginForm = document.getElementById("login-form");
+
+// Toast
+const toast = document.getElementById("toast");
+const toastMsg = document.getElementById("toast-text");
+
+// Initialize Watch Page
+function initWatchPage() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const videoId = parseInt(urlParams.get("id"));
+
+  if (!videoId || isNaN(videoId)) {
+    // Redirect to home if ID is invalid
+    window.location.href = "index.html";
+    return;
+  }
+
+  activeVideo = videos.find(v => v.id === videoId);
+
+  if (!activeVideo) {
+    window.location.href = "index.html";
+    return;
+  }
+
+  // Set page metadata dynamically for SEO
+  document.title = `${activeVideo.title} - JGU Video Repository`;
+
+  // Render Video Player and Metadata Details
+  renderVideoDetails();
+  
+  // Render Related Videos sidebar
+  renderRelatedVideos();
+
+  // Load and render comments from localstorage or initialize mocks
+  loadComments(videoId);
+
+  // Setup listeners
+  setupEventListeners();
+}
+
+// Render Main Video details
+function renderVideoDetails() {
+  if (videoPlayer) videoPlayer.src = activeVideo.videoUrl;
+  if (videoTitle) videoTitle.textContent = activeVideo.title;
+  if (videoLecturer) videoLecturer.textContent = activeVideo.lecturer;
+  if (videoCategory) videoCategory.textContent = activeVideo.category;
+  if (videoResolution) videoResolution.textContent = activeVideo.resolution;
+  if (videoFormat) videoFormat.textContent = activeVideo.format;
+  if (videoDuration) videoDuration.textContent = activeVideo.duration;
+  if (videoDescription) videoDescription.textContent = activeVideo.description;
+  if (videoYear) videoYear.textContent = activeVideo.year || "2025";
+}
+
+// Filter and Render Related Videos
+function renderRelatedVideos() {
+  // Show videos in same category, exclude active video
+  let related = videos.filter(v => v.category === activeVideo.category && v.id !== activeVideo.id);
+
+  // Fallback: If no other videos in same category, show any other videos
+  if (related.length === 0) {
+    related = videos.filter(v => v.id !== activeVideo.id).slice(0, 4);
+  }
+
+  relatedContainer.innerHTML = related.map(video => `
+    <a href="watch.html?id=${video.id}" class="related-video-card flex gap-3 p-3 bg-white hover:bg-slate-50 rounded-xl transition-all duration-300 group">
+      <!-- Thumbnail -->
+      <div class="w-24 h-16 rounded-lg overflow-hidden bg-slate-900 flex-shrink-0 relative">
+        <img src="${video.thumbnail}" alt="${video.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+        <span class="absolute bottom-1 right-1 bg-slate-950/80 text-white text-[9px] font-semibold px-1 py-0.5 rounded">
+          ${video.duration}
+        </span>
+      </div>
+      <!-- Info -->
+      <div class="flex flex-col justify-between overflow-hidden flex-grow">
+        <h4 class="text-slate-800 font-bold text-xs leading-tight line-clamp-2 group-hover:text-rose-600 transition-colors">
+          ${video.title}
+        </h4>
+        <div class="space-y-1 mt-1">
+          <div class="text-[10px] text-slate-500 font-semibold">
+            ${video.lecturer}
+          </div>
+          <span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-bold px-1.5 py-0.5 rounded">
+            ${video.resolution}
+          </span>
+        </div>
+      </div>
+    </a>
+  `).join("");
+}
+
+// Load and initialize comments
+function loadComments(videoId) {
+  const localStorageKey = `jgu_comments_${videoId}`;
+  const saved = localStorage.getItem(localStorageKey);
+
+  const defaultComments = [
+    {
+      name: "Fauzan",
+      text: "Sangat membantu memahami konsep metadata multimedia."
+    },
+    {
+      name: "Andi Pratama",
+      text: "Materinya jelas dan mudah dipahami."
+    },
+    {
+      name: "Siti Rahma",
+      text: "Fitur subtitle sangat membantu saat belajar."
+    }
+  ];
+
+  if (saved) {
+    try {
+      videoComments = JSON.parse(saved);
+      // Double check it is an array and contains valid objects
+      if (!Array.isArray(videoComments)) {
+        throw new Error("Comments is not an array");
+      }
+    } catch (e) {
+      console.warn("Resetting comments due to localStorage parse error:", e);
+      videoComments = defaultComments;
+      localStorage.setItem(localStorageKey, JSON.stringify(videoComments));
+    }
+  } else {
+    videoComments = defaultComments;
+    // Persist mock comments so they operate correctly on refresh
+    localStorage.setItem(localStorageKey, JSON.stringify(videoComments));
+  }
+
+  renderCommentsFeed();
+}
+
+function renderCommentsFeed() {
+  commentsCountBadge.textContent = `Komentar Mahasiswa (${videoComments.length})`;
+  
+  if (videoComments.length === 0) {
+    commentsList.innerHTML = `
+      <div class="text-center text-slate-400 py-6 text-sm">
+        Belum ada diskusi. Tulis komentar pertama Anda!
+      </div>
+    `;
+    return;
+  }
+
+  commentsList.innerHTML = videoComments.map((comment, index) => {
+    const borderClass = index > 0 ? "border-t border-slate-100 pt-3" : "";
+    return `
+      <div class="space-y-1 text-sm ${borderClass}">
+        <div class="font-extrabold text-slate-800">${comment.name}</div>
+        <div class="text-slate-500 font-medium leading-relaxed">"${comment.text}"</div>
+      </div>
+    `;
+  }).join("");
+}
+
+// Toast
+function showToast(message) {
+  toastMsg.textContent = message;
+  toast.classList.remove("hidden");
+  setTimeout(() => {
+    toast.classList.add("hidden");
+  }, 3000);
+}
+
+// Set up action listeners
+function setupEventListeners() {
+  commentForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const text = commentTextInput.value.trim();
+
+    if (!text) return;
+
+    // Create comment object
+    const newComment = {
+      name: "Anda",
+      text: text
+    };
+
+    // Push comment and save to LocalStorage
+    videoComments.unshift(newComment);
+    localStorage.setItem(`jgu_comments_${activeVideo.id}`, JSON.stringify(videoComments));
+
+    // Clear input fields
+    commentTextInput.value = "";
+    
+    // Refresh GUI list
+    renderCommentsFeed();
+    commentsList.scrollTop = 0;
+    showToast("Komentar berhasil diposting!");
+  });
+
+  // Login Modal Events
+  loginBtn.addEventListener("click", () => {
+    loginModal.classList.remove("hidden");
+    setTimeout(() => {
+      loginModal.classList.add("modal-active");
+    }, 50);
+  });
+
+  closeLoginBtn.addEventListener("click", () => {
+    loginModal.classList.remove("modal-active");
+    setTimeout(() => {
+      loginModal.classList.add("hidden");
+    }, 300);
+  });
+
+  loginModal.addEventListener("click", (e) => {
+    if (e.target === loginModal) {
+      loginModal.classList.remove("modal-active");
+      setTimeout(() => {
+        loginModal.classList.add("hidden");
+      }, 300);
+    }
+  });
+
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    loginModal.classList.remove("modal-active");
+    setTimeout(() => {
+      loginModal.classList.add("hidden");
+    }, 300);
+    
+    const email = document.getElementById("login-email").value;
+    showToast(`Welcome back, User (${email})!`);
+  });
+}
+
+// Run script on DOM load
+document.addEventListener("DOMContentLoaded", initWatchPage);
