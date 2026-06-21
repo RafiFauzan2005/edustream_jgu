@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JGU Video Repository - Platform Multimedia Pendidikan</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jgu: {
+              red: '#e11d48',
+              'red-hover': '#be123c',
+              navy: '#111827',
+              'navy-light': '#1f2937',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Styles CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo JGU -->
+        <a href="#" class="flex items-center space-x-3 group">
+          <div class="w-10 h-10 bg-jgu-red rounded-xl flex items-center justify-center text-white font-extrabold text-2xl shadow-md shadow-rose-200 group-hover:scale-105 transition-transform duration-300">
+            J
+          </div>
+          <span class="text-slate-900 font-extrabold text-xl tracking-tight group-hover:text-jgu-red transition-colors duration-300">
+            JGU Video Repository
+          </span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8 font-semibold text-slate-600 text-sm">
+          <a href="#" class="text-jgu-red hover:text-jgu-red-hover transition-colors">Home</a>
+          <a href="#all-section" class="hover:text-jgu-red transition-colors">Videos</a>
+          <a href="#categories-title" class="hover:text-jgu-red transition-colors">Categories</a>
+          <a href="#about-footer" class="hover:text-jgu-red transition-colors">About</a>
+        </nav>
+
+        <!-- Login Button -->
+        <div class="flex items-center">
+          <button id="login-btn" class="bg-jgu-red hover:bg-jgu-red-hover text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 hover:shadow-lg hover:shadow-rose-100 transform active:scale-95">
+            Login
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    
+    <!-- HERO BANNER -->
+    <section class="hero-gradient rounded-3xl p-8 sm:p-12 text-center text-white shadow-xl shadow-rose-50 flex flex-col items-center justify-center">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 drop-shadow-sm">
+        JGU Video Repository
+      </h1>
+      <p class="text-rose-100 font-medium text-base sm:text-lg max-w-2xl mb-8">
+        Platform Multimedia Pendidikan untuk Mahasiswa & Dosen
+      </p>
+      
+      <!-- Search Input Container -->
+      <div class="w-full max-w-2xl relative group">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-jgu-red transition-colors duration-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.604 10.604z" />
+          </svg>
+        </div>
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Cari mata kuliah, dosen, format (MP4), resolusi (1080p)..."
+          class="w-full pl-12 pr-4 py-4 rounded-2xl bg-white text-slate-900 font-medium placeholder-slate-400 shadow-xl focus:outline-none focus:ring-4 focus:ring-rose-500/20 transition-all duration-300 text-sm sm:text-base border border-transparent focus:border-rose-100"
+        >
+      </div>
+    </section>
+
+    <!-- METADATA INDEX FILTER CARD -->
+    <section class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        
+        <!-- Filter Header -->
+        <div class="flex items-center space-x-2.5 text-slate-800">
+          <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v3.059-3.059zm0 0c-2.755 0-5.455.232-8.083.678-.533.09-.917.556-.917 1.096v3.059 2.709c0 .729.29 1.428.808 1.946l4.242 4.242a3.001 3.001 0 01.879 2.12v2.585c0 .39.23.742.585.896l4.242 1.818a.75.75 0 001.073-.686v-4.613c0-.796.316-1.559.88-2.124l4.242-4.242A3.001 3.001 0 0021 12.012V8.718c0-.54-.384-1.006-.917-1.096A48.32 48.32 0 0012 3z" />
+          </svg>
+          <span class="font-bold text-sm tracking-wide uppercase text-slate-700">Metadata Index Filter:</span>
+        </div>
+
+        <!-- Filter Selects -->
+        <div class="flex flex-wrap items-center gap-4 flex-grow md:justify-start lg:justify-end">
+          
+          <!-- Format File Filter -->
+          <div class="flex flex-col space-y-1">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Format File</span>
+            <select id="format-select" class="filter-select bg-slate-50 text-slate-700 text-sm font-semibold px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 transition-all">
+              <option value="Semua Format">Semua Format</option>
+              <option value="MP4">MP4</option>
+              <option value="WebM">WebM</option>
+              <option value="MKV">MKV</option>
+              <option value="AVI">AVI</option>
+            </select>
+          </div>
+
+          <!-- Resolusi Video Filter -->
+          <div class="flex flex-col space-y-1">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Resolusi Video</span>
+            <select id="resolution-select" class="filter-select bg-slate-50 text-slate-700 text-sm font-semibold px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 transition-all">
+              <option value="Semua Resolusi">Semua Resolusi</option>
+              <option value="1080p">1080p</option>
+              <option value="720p">720p</option>
+              <option value="480p">480p</option>
+              <option value="4K">4K</option>
+            </select>
+          </div>
+
+          <!-- Reset Filter Button -->
+          <div class="flex items-end self-end h-full pt-4">
+            <a href="#" id="reset-filter" class="text-jgu-red hover:text-jgu-red-hover text-sm font-bold transition-colors hover:underline">
+              Reset Filter
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MATA KULIAH CATEGORIES -->
+    <section class="space-y-4">
+      <h2 id="categories-title" class="text-slate-900 font-extrabold text-xl tracking-tight">Mata Kuliah</h2>
+      <!-- Horizontal Scrollable Container -->
+      <div id="category-container" class="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-thin">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- DYNAMIC VIDEO GRID: VIDEO PEMBELAJARAN TERBARU -->
+    <section id="recent-section" class="space-y-6 hidden">
+      <h2 class="text-slate-900 font-extrabold text-2xl tracking-tight">Video Pembelajaran Terbaru</h2>
+      <div id="recent-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- DYNAMIC VIDEO GRID: SEMUA VIDEO / MATA KULIAH LAIN -->
+    <section id="all-section" class="space-y-6 hidden">
+      <h2 class="text-slate-900 font-extrabold text-2xl tracking-tight">Koleksi Video Pembelajaran</h2>
+      <div id="all-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- NO RESULTS STATE -->
+    <section id="no-results" class="hidden text-center py-16 space-y-4">
+      <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+      <h3 class="text-slate-800 font-bold text-lg">Video tidak ditemukan</h3>
+      <p class="text-slate-500 text-sm max-w-md mx-auto">
+        Maaf, tidak ada video pembelajaran yang cocok dengan kata kunci atau filter yang Anda pilih. Coba bersihkan filter Anda.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="about-footer" class="bg-jgu-navy text-slate-300 pt-16 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Footer Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        
+        <!-- Column 1: JGU Brand -->
+        <div class="space-y-4">
+          <h3 class="text-white font-extrabold text-lg tracking-tight">JGU Video Repository</h3>
+          <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+            Sistem penyimpanan video perkuliahan terintegrasi. Tugas Final Project Multimedia System.
+          </p>
+        </div>
+
+        <!-- Column 2: Multimedia Concepts -->
+        <div class="space-y-4">
+          <h3 class="text-white font-bold text-base tracking-wide uppercase">Konsep Multimedia</h3>
+          <ul class="space-y-3.5 text-sm text-slate-400">
+            <li class="flex items-center">
+              <svg class="w-4 h-4 mr-2 text-jgu-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+              </svg>
+              <span>Metadata & Indexing</span>
+            </li>
+            <li class="flex items-center">
+              <svg class="w-4 h-4 mr-2 text-jgu-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+              </svg>
+              <span>Cloud Streaming & Bandwidth</span>
+            </li>
+            <li class="flex items-center">
+              <svg class="w-4 h-4 mr-2 text-jgu-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+              <span>Synchronization</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact & Address -->
+        <div class="space-y-4">
+          <h3 class="text-white font-bold text-base tracking-wide uppercase">Kampus</h3>
+          <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+            Grand Depok City. Jl. Boulevard Raya No. 2, Depok
+          </p>
+          <div class="text-sm text-slate-400">
+            Email: <a href="mailto:admin@jgu.ac.id" class="text-jgu-red hover:underline">admin@jgu.ac.id</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Area -->
+      <div class="border-t border-slate-800 pt-8 text-center text-xs text-slate-500 font-medium">
+        © 2026 JGU Video Repository. Built with HTML & Tailwind.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div id="video-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 hidden">
+    <div class="modal-content bg-white w-full max-w-4xl rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row relative">
+      
+      <!-- Video Element Area (Left/Top) -->
+      <div class="md:w-3/5 bg-black flex items-center justify-center relative aspect-video md:aspect-auto">
+        <video 
+          id="modal-video-player" 
+          controls 
+          class="w-full h-full object-contain"
+        ></video>
+      </div>
+
+      <!-- Video Details Area (Right/Bottom) -->
+      <div class="md:w-2/5 p-6 flex flex-col justify-between max-h-[500px] md:max-h-none overflow-y-auto bg-slate-50 border-t md:border-t-0 md:border-l border-slate-100">
+        <div class="space-y-4">
+          
+          <!-- Category and duration -->
+          <div class="flex items-center justify-between">
+            <span id="modal-category" class="bg-rose-50 text-jgu-red border border-rose-100 text-xs font-bold px-2.5 py-1 rounded-lg">
+              Category
+            </span>
+            <span id="modal-duration" class="text-slate-500 text-xs font-bold flex items-center">
+              <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>00:00</span>
+            </span>
+          </div>
+
+          <!-- Video Title -->
+          <h2 id="modal-title" class="text-slate-900 font-extrabold text-lg sm:text-xl leading-tight">
+            Video Title Placeholder
+          </h2>
+
+          <!-- Lecturer -->
+          <div class="flex items-center text-slate-600 text-sm">
+            <div class="w-7 h-7 bg-slate-200 rounded-full flex items-center justify-center text-slate-500 mr-2 font-bold text-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-bold text-slate-800" id="modal-lecturer">Dosen Pengampu</p>
+              <p class="text-slate-400 text-xs">Dosen JGU Jakarta</p>
+            </div>
+          </div>
+
+          <hr class="border-slate-200/60">
+
+          <!-- Description -->
+          <div class="space-y-1">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Deskripsi Pembelajaran</h4>
+            <p id="modal-description" class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              Video description placeholder.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Video Metadata Badges -->
+        <div class="pt-6 border-t border-slate-200/60 mt-6 flex gap-2">
+          <div class="bg-slate-200/60 rounded-xl px-3 py-1.5 text-center flex-1">
+            <p class="text-[10px] font-bold text-slate-400 uppercase">Resolusi</p>
+            <p class="text-slate-700 font-extrabold text-xs" id="modal-resolution">1080p</p>
+          </div>
+          <div class="bg-slate-200/60 rounded-xl px-3 py-1.5 text-center flex-1">
+            <p class="text-[10px] font-bold text-slate-400 uppercase">Format</p>
+            <p class="text-slate-700 font-extrabold text-xs" id="modal-format">MP4</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Close Button -->
+      <button 
+        id="close-modal" 
+        class="absolute top-4 right-4 bg-slate-900/65 text-white hover:bg-slate-900 w-9 h-9 rounded-full flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-rose-500 z-10"
+        aria-label="Tutup Player"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div id="login-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="modal-content bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl p-8 relative space-y-6">
+      
+      <!-- Login Header -->
+      <div class="text-center">
+        <div class="w-12 h-12 bg-jgu-red rounded-2xl flex items-center justify-center text-white font-extrabold text-2xl mx-auto shadow-md mb-3">
+          J
+        </div>
+        <h2 class="text-slate-900 font-extrabold text-xl">Sistem Login Kampus</h2>
+        <p class="text-slate-400 text-xs mt-1">Masukkan kredensial JGU Anda untuk mengunggah video.</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-4">
+        
+        <!-- Email Input -->
+        <div class="space-y-1">
+          <label for="login-email" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Email Kampus</label>
+          <input 
+            type="email" 
+            id="login-email" 
+            placeholder="nama@jgu.ac.id" 
+            required 
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all font-medium text-sm text-slate-800"
+          >
+        </div>
+
+        <!-- Password Input -->
+        <div class="space-y-1">
+          <label for="login-password" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Password</label>
+          <input 
+            type="password" 
+            id="login-password" 
+            placeholder="••••••••" 
+            required 
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all font-medium text-sm text-slate-800"
+          >
+        </div>
+
+        <!-- Remember & Forgot -->
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <label class="flex items-center cursor-pointer">
+            <input type="checkbox" class="rounded border-slate-300 text-rose-600 focus:ring-rose-500 mr-1.5 cursor-pointer">
+            <span>Ingat Saya</span>
+          </label>
+          <a href="#" class="text-jgu-red hover:underline">Lupa Password?</a>
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          class="w-full bg-jgu-red hover:bg-jgu-red-hover text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition-all duration-300 transform active:scale-[0.98]"
+        >
+          Masuk Sekarang
+        </button>
+
+      </form>
+
+      <!-- Close Login -->
+      <button 
+        id="close-login" 
+        class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-all focus:outline-none"
+        aria-label="Tutup Login"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- TOAST ALERTS -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+    <div class="toast-msg bg-slate-900 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-xl flex items-center space-x-3">
+      <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span id="toast-text">Filters reset successfully!</span>
+    </div>
+  </div>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
