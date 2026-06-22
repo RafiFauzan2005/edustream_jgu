@@ -429,9 +429,8 @@ function bindAuthMenu() {
     if (!isLoggedIn) {
       openLoginModal();
     } else {
-      showToast('Membuka profil Anda');
-      // navigate to profile view or page if exists
-      // location.href = 'profile.html';
+      // navigate to profile view
+      location.href = 'profile.html';
     }
   });
 

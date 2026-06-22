@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Saya - EduStream JGU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jgu: {
+              red: '#e11d48',
+              'red-hover': '#be123c',
+              navy: '#111827',
+              'navy-light': '#1f2937',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER NAVIGATION (same as index) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center space-x-3 group">
+          <img src="assets/LOGO%20JGU.png" alt="EduStream JGU Logo" class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+          <span class="text-slate-900 font-extrabold text-xl tracking-tight group-hover:text-jgu-red transition-colors duration-300">
+            Edu<span class="text-jgu-red">Stream</span> JGU
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-8 font-semibold text-slate-600 text-sm">
+          <a href="index.html" class="text-jgu-red hover:text-jgu-red-hover transition-colors">Home</a>
+          <a href="index.html#categories-title" class="hover:text-jgu-red transition-colors">Categories</a>
+          <a href="index.html#all-section" class="hover:text-jgu-red transition-colors">Videos</a>
+          <a href="index.html#about-footer" class="hover:text-jgu-red transition-colors">About</a>
+        </nav>
+
+        <div class="flex items-center">
+          <div id="auth-area"></div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6">
+    <a href="index.html" class="inline-flex items-center text-sm font-semibold text-slate-500 hover:text-jgu-red transition-colors group">
+      <svg class="w-4 h-4 mr-1.5 transform group-hover:-translate-x-0.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+      </svg>
+      <span>Kembali ke Beranda</span>
+    </a>
+  </div>
+
+  <main class="flex-grow max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6">
+    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200">
+      <h1 class="text-2xl font-extrabold text-slate-900 mb-4">Profil Saya</h1>
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+          <img id="profile-avatar" src="assets/USER.jpg" alt="Avatar" class="w-28 h-28 rounded-full object-cover border border-slate-200 shadow-sm flex-shrink-0">
+          <div class="flex-1">
+            <div class="text-sm text-slate-500">Email</div>
+            <div id="profile-email" class="text-slate-800 font-semibold mb-3">-</div>
+
+            <div class="text-sm text-slate-500">Nama</div>
+            <div id="profile-name" class="text-slate-800 font-semibold mb-3">Pengguna JGU</div>
+
+            <div class="text-sm text-slate-500">Jurusan</div>
+            <div id="profile-major" class="text-slate-800 font-semibold">-</div>
+          </div>
+        </div>
+        <div class="pt-4 flex items-center gap-3">
+          <button id="profile-change-photo" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 font-semibold flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7M7 7l3-3h4l3 3M12 11a3 3 0 100-6 3 3 0 000 6z"/></svg>
+            Ganti Foto
+          </button>
+          <input type="file" id="profile-photo-input" accept="image/*" class="hidden">
+          <button id="profile-logout-btn" class="px-4 py-2 rounded-xl bg-red-600 text-white font-semibold flex items-center gap-2">
+            <svg class="w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/></svg>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- LOGIN MODAL (copied) -->
+  <div id="login-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="modal-content bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl p-8 relative space-y-6">
+      <div class="text-center">
+        <img src="assets/LOGO%20JGU.png" alt="EduStream JGU Logo" class="w-15 h-12 object-contain mx-auto mb-3">
+        <h1 class="text-slate-900 font-extrabold text-2xl">Login Edu<span class="text-jgu-red">Stream</span> JGU</h1>
+      </div>
+      <form id="login-form" class="space-y-4">
+        <div class="space-y-1">
+          <label for="login-email" class="text-xs font-bold text-slate-500 tracking-wider">Email Kampus</label>
+          <input type="email" id="login-email" placeholder="nama@jgu.ac.id" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all font-medium text-sm text-slate-800">
+        </div>
+        <div class="space-y-1">
+          <label for="login-password" class="text-xs font-bold text-slate-500 tracking-wider">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all font-medium text-sm text-slate-800">
+        </div>
+        <button type="submit" class="w-full bg-jgu-red hover:bg-jgu-red-hover text-white py-3.5 rounded-xl font-bold text-sm shadow-md">Login</button>
+      </form>
+      <button id="close-login" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-all focus:outline-none" aria-label="Tutup Login">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- LOGOUT MODAL -->
+  <div id="logout-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="modal-content bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl p-6 relative space-y-4">
+      <div class="text-center">
+        <h2 class="text-slate-900 font-bold text-lg">Konfirmasi Logout</h2>
+        <p class="text-slate-500 text-sm mt-2">Anda yakin ingin keluar dari akun?</p>
+      </div>
+      <div class="flex items-center justify-center space-x-3">
+        <button id="logout-cancel" onclick="window.onLogoutCancel && window.onLogoutCancel()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold">Batal</button>
+        <button id="logout-confirm" onclick="(window.onLogoutConfirm && window.onLogoutConfirm()); setTimeout(()=>{ window.location.href='index.html'; }, 300);" class="px-4 py-2 rounded-xl bg-jgu-red text-white font-bold">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+    <div class="toast-msg bg-slate-900 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-xl flex items-center space-x-3">
+      <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      <span id="toast-text">Welcome!</span>
+    </div>
+  </div>
+
+  <script src="app.js?v=3"></script>
+  <script>
+    // populate profile email from session — run immediately or on DOMContentLoaded
+    (function initProfile() {
+      function run() {
+        const email = sessionStorage.getItem('jgu_user_email') || '';
+        const loggedIn = sessionStorage.getItem('jgu_is_logged_in') === 'true';
+        if (!loggedIn) {
+          // redirect to home if not logged in
+          window.location.href = 'index.html';
+          return;
+        }
+        const emailEl = document.getElementById('profile-email');
+        if (emailEl) emailEl.textContent = email;
+
+        // avatar
+        const avatarEl = document.getElementById('profile-avatar');
+        const storedAvatar = sessionStorage.getItem('jgu_user_avatar');
+        if (avatarEl) avatarEl.src = storedAvatar || 'assets/USER.jpg';
+
+        const changeBtn = document.getElementById('profile-change-photo');
+        const fileInput = document.getElementById('profile-photo-input');
+        if (changeBtn && fileInput && avatarEl) {
+          changeBtn.addEventListener('click', () => fileInput.click());
+          fileInput.addEventListener('change', (ev) => {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+              const dataUrl = e.target.result;
+              sessionStorage.setItem('jgu_user_avatar', dataUrl);
+              avatarEl.src = dataUrl;
+              // optionally show toast
+              if (window.showToast) window.showToast('Foto profil diperbarui');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        // populate name and major
+        const nameEl = document.getElementById('profile-name');
+        if (nameEl) nameEl.textContent = sessionStorage.getItem('jgu_user_name') || 'Pengguna JGU';
+        const majorEl = document.getElementById('profile-major');
+        if (majorEl) majorEl.textContent = sessionStorage.getItem('jgu_user_major') || '-';
+
+        // ensure logout button opens confirmation modal (use global openLogoutModal if available)
+        const profileLogout = document.getElementById('profile-logout-btn');
+        if (profileLogout) {
+          // local modal elements (fallback if app.js globals fail)
+          const localLogoutModal = document.getElementById('logout-modal');
+          const localLogoutConfirm = document.getElementById('logout-confirm');
+          const localLogoutCancel = document.getElementById('logout-cancel');
+
+          function showLocalLogoutModal() {
+            if (!localLogoutModal) return;
+            localLogoutModal.classList.remove('hidden');
+            requestAnimationFrame(() => localLogoutModal.classList.add('modal-active'));
+          }
+
+          function closeLocalLogoutModal() {
+            if (!localLogoutModal) return;
+            localLogoutModal.classList.remove('modal-active');
+            setTimeout(() => localLogoutModal.classList.add('hidden'), 300);
+          }
+
+          // open modal on click: prefer global `openLogoutModal`, fallback to local
+          profileLogout.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (typeof window.openLogoutModal === 'function') {
+              window.openLogoutModal();
+            } else {
+              showLocalLogoutModal();
+            }
+          });
+
+          // cancel button: prefer global handler, else local close
+          if (localLogoutCancel) {
+            localLogoutCancel.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              if (typeof window.onLogoutCancel === 'function') {
+                window.onLogoutCancel();
+              } else {
+                closeLocalLogoutModal();
+              }
+            });
+          }
+
+          // confirm button: prefer global handler, else perform local logout, then redirect
+          if (localLogoutConfirm) {
+            localLogoutConfirm.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              if (typeof window.onLogoutConfirm === 'function') {
+                window.onLogoutConfirm();
+              } else {
+                sessionStorage.removeItem('jgu_is_logged_in');
+                sessionStorage.removeItem('jgu_user_email');
+              }
+              // close modal and go home
+              if (typeof window.closeLogoutModal === 'function') {
+                window.closeLogoutModal();
+              } else {
+                closeLocalLogoutModal();
+              }
+              setTimeout(() => { window.location.href = 'index.html'; }, 300);
+            });
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', run);
+      } else {
+        run();
+      }
+    })();
+  </script>
+</body>
+</html>
