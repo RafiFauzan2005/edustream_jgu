@@ -174,9 +174,10 @@ const relatedContainer = document.getElementById("related-container");
 
 // Login DOM
 const loginModal = document.getElementById("login-modal");
-const loginBtn = document.getElementById("login-btn");
+let loginBtn = document.getElementById("login-btn");
 const closeLoginBtn = document.getElementById("close-login");
 const loginForm = document.getElementById("login-form");
+const authArea = document.getElementById("auth-area");
 
 // Toast
 const toast = document.getElementById("toast");
@@ -355,9 +356,71 @@ function closeLoginModal() {
   }, 300);
 }
 
-function updateLoginButton() {
-  if (!loginBtn) return;
-  loginBtn.textContent = isLoggedIn ? "Sudah Login" : "Login";
+function renderLoginArea() {
+  if (!authArea) return;
+  if (isLoggedIn) {
+    authArea.innerHTML = `
+      <div class="relative">
+        <button id="auth-menu-btn" class="p-2 rounded-lg hover:bg-slate-100 focus:outline-none" aria-label="Open user menu">
+          <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+        <div id="auth-menu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg py-2 z-50">
+          <div class="px-4 py-2 text-sm text-jgu-red font-semibold truncate">${loggedInEmail}</div>
+          <button id="menu-logout-btn" class="w-full text-left px-4 py-2 text-sm text-jgu-red hover:bg-slate-50 font-semibold">Logout</button>
+        </div>
+      </div>
+    `;
+    loginBtn = null;
+    bindAuthMenu();
+  } else {
+    authArea.innerHTML = `
+      <div class="relative">
+        <button id="auth-menu-btn" class="p-2 rounded-lg hover:bg-slate-100 focus:outline-none" aria-label="Open menu">
+          <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+        <div id="auth-menu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg py-2 z-50">
+          <button id="menu-login-btn" class="w-full text-left px-4 py-2 text-sm text-jgu-red hover:bg-slate-50 font-semibold">Login</button>
+        </div>
+      </div>
+    `;
+    loginBtn = document.getElementById("login-btn");
+    bindAuthMenu();
+  }
+}
+
+function bindAuthMenu() {
+  const menuBtn = document.getElementById('auth-menu-btn');
+  const menu = document.getElementById('auth-menu');
+  if (!menuBtn || !menu) return;
+
+  function toggleMenu(e) {
+    e.stopPropagation();
+    menu.classList.toggle('hidden');
+  }
+
+  menuBtn.addEventListener('click', toggleMenu);
+
+  const loginItem = document.getElementById('menu-login-btn');
+  if (loginItem) loginItem.addEventListener('click', (e) => { e.stopPropagation(); openLoginModal(); menu.classList.add('hidden'); });
+  const logoutItem = document.getElementById('menu-logout-btn');
+  if (logoutItem) logoutItem.addEventListener('click', (e) => {
+    e.stopPropagation();
+    isLoggedIn = false;
+    loggedInEmail = '';
+    sessionStorage.removeItem('jgu_is_logged_in');
+    sessionStorage.removeItem('jgu_user_email');
+    renderLoginArea();
+    updateCommentFormLock();
+    showToast('Logged out');
+  });
+
+  document.addEventListener('click', (ev) => {
+    if (!menu.classList.contains('hidden')) {
+      if (!menu.contains(ev.target) && !menuBtn.contains(ev.target)) {
+        menu.classList.add('hidden');
+      }
+    }
+  });
 }
 
 function updateCommentFormLock() {
@@ -368,7 +431,7 @@ function updateCommentFormLock() {
 
 // Set up action listeners
 function setupEventListeners() {
-  updateLoginButton();
+  renderLoginArea();
   updateCommentFormLock();
 
   commentForm.addEventListener("submit", (e) => {
@@ -411,14 +474,9 @@ function setupEventListeners() {
     }
   });
 
-  // Login Modal Events
-  loginBtn.addEventListener("click", () => {
-    openLoginModal();
-  });
-
-  closeLoginBtn.addEventListener("click", () => {
-    closeLoginModal();
-  });
+  // Login Modal Events (loginBtn may be dynamic)
+  if (loginBtn) loginBtn.addEventListener("click", () => { openLoginModal(); });
+  closeLoginBtn.addEventListener("click", () => { closeLoginModal(); });
 
   loginModal.addEventListener("click", (e) => {
     if (e.target === loginModal) {
@@ -434,7 +492,8 @@ function setupEventListeners() {
     loggedInEmail = email;
     sessionStorage.setItem("jgu_is_logged_in", "true");
     sessionStorage.setItem("jgu_user_email", loggedInEmail);
-    updateLoginButton();
+    renderLoginArea();
+    updateCommentFormLock();
     closeLoginModal();
     showToast(`Welcome back, User (${email})!`);
   });

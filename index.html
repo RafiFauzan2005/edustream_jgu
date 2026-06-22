@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JGU Video Repository - Platform Multimedia Pendidikan</title>
+  <title>EduStream JGU</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -39,9 +39,9 @@
         
         <!-- Logo JGU -->
         <a href="#" class="flex items-center space-x-3 group">
-          <img src="assets/LOGO%20JGU.png" alt="JGU Logo" class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+          <img src="assets/LOGO%20JGU.png" alt="EduStream JGU Logo" class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
           <span class="text-slate-900 font-extrabold text-xl tracking-tight group-hover:text-jgu-red transition-colors duration-300">
-            JGU Video Repository
+            Edu<span class="text-jgu-red">Stream</span> JGU
           </span>
         </a>
 
@@ -53,11 +53,13 @@
           <a href="#about-footer" class="hover:text-jgu-red transition-colors">About</a>
         </nav>
 
-        <!-- Login Button -->
+        <!-- Login Button / Auth Area -->
         <div class="flex items-center">
-          <button id="login-btn" class="bg-jgu-red hover:bg-jgu-red-hover text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 hover:shadow-lg hover:shadow-rose-100 transform active:scale-95">
-            Login
-          </button>
+          <div id="auth-area">
+            <button id="login-btn" class="bg-jgu-red hover:bg-jgu-red-hover text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 hover:shadow-lg hover:shadow-rose-100 transform active:scale-95">
+              Login
+            </button>
+          </div>
         </div>
 
       </div>
@@ -68,12 +70,12 @@
   <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     
     <!-- HERO BANNER -->
-    <section class="hero-gradient rounded-3xl p-8 sm:p-12 text-center text-white shadow-xl shadow-rose-50 flex flex-col items-center justify-center">
+    <section class="hero-gradient rounded-3xl p-8 sm:p-12 text-center text-white shadow-xl shadow-rose-50 flex flex-col items-center justify-center ">
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 drop-shadow-sm">
-        JGU Video Repository
+        EduStream JGU
       </h1>
       <p class="text-rose-100 font-medium text-base sm:text-lg max-w-2xl mb-8">
-        Platform Multimedia Pendidikan untuk Mahasiswa & Dosen
+        <i>Watch, Learn, Succeed.</i> 
       </p>
       
       <!-- Search Input Container -->
@@ -201,9 +203,9 @@
       
       <!-- Login Header -->
       <div class="text-center">
-        <img src="assets/LOGO%20JGU.png" alt="JGU Logo" class="w-12 h-12 object-contain mx-auto mb-3">
-        <h2 class="text-slate-900 font-extrabold text-xl">Sistem Login Kampus</h2>
-        <p class="text-slate-400 text-xs mt-1">Masukkan kredensial JGU Anda untuk melanjutkan.</p>
+        <img src="assets/LOGO%20JGU.png" alt="EduStream JGU Logo" class="w-15 h-12 object-contain mx-auto mb-3">
+        <h1 class="text-slate-900 font-extrabold text-2xl">Login Edu<span class="text-jgu-red">Stream</span> JGU</h1>
+        <!-- <p class="text-slate-400 text-xs mt-1">Masukkan kredensial JGU Anda untuk melanjutkan.</p> -->
       </div>
 
       <!-- Login Form -->
@@ -211,7 +213,7 @@
         
         <!-- Email Input -->
         <div class="space-y-1">
-          <label for="login-email" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Email Kampus</label>
+          <label for="login-email" class="text-xs font-bold text-slate-500 tracking-wider">Email Kampus</label>
           <input 
             type="email" 
             id="login-email" 
@@ -223,7 +225,7 @@
 
         <!-- Password Input -->
         <div class="space-y-1">
-          <label for="login-password" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Password</label>
+          <label for="login-password" class="text-xs font-bold text-slate-500 tracking-wider">Password</label>
           <input 
             type="password" 
             id="login-password" 
@@ -246,7 +248,7 @@
           type="submit" 
           class="w-full bg-jgu-red hover:bg-jgu-red-hover text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition-all duration-300 transform active:scale-[0.98]"
         >
-          Masuk Sekarang
+          Login
         </button>
 
       </form>

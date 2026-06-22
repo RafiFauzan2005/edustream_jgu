@@ -39,27 +39,27 @@
         
         <!-- Logo JGU -->
         <a href="index.html" class="flex items-center space-x-3 group">
-          <div class="w-10 h-10 bg-jgu-red rounded-xl flex items-center justify-center text-white font-extrabold text-2xl shadow-md shadow-rose-200 group-hover:scale-105 transition-transform duration-300">
-            J
-          </div>
+          <img src="assets/LOGO%20JGU.png" alt="EduStream JGU Logo" class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
           <span class="text-slate-900 font-extrabold text-xl tracking-tight group-hover:text-jgu-red transition-colors duration-300">
-            JGU Video Repository
+            Edu<span class="text-jgu-red">Stream</span> JGU
           </span>
         </a>
 
         <!-- Navigation Links -->
         <nav class="hidden md:flex items-center space-x-8 font-semibold text-slate-600 text-sm">
           <a href="index.html" class="hover:text-jgu-red transition-colors">Home</a>
-          <a href="index.html#all-section" class="hover:text-jgu-red transition-colors">Videos</a>
           <a href="index.html#categories-title" class="hover:text-jgu-red transition-colors">Categories</a>
+          <a href="index.html#all-section" class="hover:text-jgu-red transition-colors">Videos</a>
           <a href="#about-footer" class="hover:text-jgu-red transition-colors">About</a>
         </nav>
 
-        <!-- Login Button -->
+        <!-- Login Button / Auth Area -->
         <div class="flex items-center">
-          <button id="login-btn" class="bg-jgu-red hover:bg-jgu-red-hover text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 hover:shadow-lg">
-            Login
-          </button>
+          <div id="auth-area">
+            <button id="login-btn" class="bg-jgu-red hover:bg-jgu-red-hover text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 hover:shadow-lg">
+              Login
+            </button>
+          </div>
         </div>
 
       </div>
@@ -196,7 +196,7 @@
         
         <!-- Column 1: JGU Brand -->
         <div class="space-y-4">
-          <h3 class="text-white font-extrabold text-lg tracking-tight">JGU Video Repository</h3>
+          <h3 class="text-white font-extrabold text-lg tracking-tight">EduStream JGU</h3>
           <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
             Sistem penyimpanan video perkuliahan terintegrasi. Tugas Final Project Multimedia System.
           </p>
@@ -242,7 +242,7 @@
 
       <!-- Copyright Area -->
       <div class="border-t border-slate-800 pt-8 text-center text-xs text-slate-500 font-medium">
-        © 2026 JGU Video Repository. Built with HTML & Tailwind.
+        © 2026 EduStream JGU. Built with HTML & Tailwind.
       </div>
 
     </div>
@@ -254,11 +254,9 @@
       
       <!-- Login Header -->
       <div class="text-center">
-        <div class="w-12 h-12 bg-jgu-red rounded-2xl flex items-center justify-center text-white font-extrabold text-2xl mx-auto shadow-md mb-3">
-          J
-        </div>
-        <h2 class="text-slate-900 font-extrabold text-xl">Sistem Login Kampus</h2>
-        <p class="text-slate-400 text-xs mt-1">Masukkan kredensial JGU Anda untuk melanjutkan.</p>
+        <img src="assets/LOGO%20JGU.png" alt="EduStream JGU Logo" class="w-15 h-12 object-contain mx-auto mb-3">
+        <h1 class="text-slate-900 font-extrabold text-2xl">Login Edu<span class="text-jgu-red">Stream</span> JGU</h1>
+        <!-- <p class="text-slate-400 text-xs mt-1">Masukkan kredensial EduStream JGU Anda untuk melanjutkan.</p> -->
       </div>
 
       <!-- Login Form -->
@@ -266,7 +264,7 @@
         
         <!-- Email Input -->
         <div class="space-y-1">
-          <label for="login-email" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Email Kampus</label>
+          <label for="login-email" class="text-xs font-bold text-slate-500 tracking-wider">Email Kampus</label>
           <input 
             type="email" 
             id="login-email" 
@@ -278,7 +276,7 @@
 
         <!-- Password Input -->
         <div class="space-y-1">
-          <label for="login-password" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Password</label>
+          <label for="login-password" class="text-xs font-bold text-slate-500 tracking-wider">Password</label>
           <input 
             type="password" 
             id="login-password" 
@@ -301,7 +299,7 @@
           type="submit" 
           class="w-full bg-jgu-red hover:bg-jgu-red-hover text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition-all duration-300 transform active:scale-[0.98]"
         >
-          Masuk Sekarang
+          Login
         </button>
 
       </form>

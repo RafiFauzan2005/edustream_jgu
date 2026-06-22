@@ -204,6 +204,14 @@ html {
   }
 }
 
+/* Stronger shadow + subtle border for auth dropdown so it stands out from navbar */
+#auth-menu {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18) !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  backdrop-filter: blur(6px);
+  z-index: 60;
+}
+
 /* Active navbar link styling */
 header nav a.active-nav {
   color: var(--jgu-red) !important;
