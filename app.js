@@ -179,6 +179,9 @@ let loginBtn = document.getElementById("login-btn");
 const closeLoginBtn = document.getElementById("close-login");
 const loginForm = document.getElementById("login-form");
 const authArea = document.getElementById("auth-area");
+const logoutModal = document.getElementById('logout-modal');
+const logoutConfirmBtn = document.getElementById('logout-confirm');
+const logoutCancelBtn = document.getElementById('logout-cancel');
 
 // Toast elements
 const toast = document.getElementById("toast");
@@ -356,7 +359,9 @@ function renderLoginArea() {
           <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
         <div id="auth-menu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg py-2 z-50">
-          <div class="px-4 py-2 text-sm text-jgu-red font-semibold truncate">${loggedInEmail}</div>
+          <button id="menu-profile-btn" class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-semibold">Profil</button>
+          <button id="menu-fav-btn" class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-semibold">Favorite</button>
+          <div class="border-t border-slate-100 my-1"></div>
           <button id="menu-logout-btn" class="w-full text-left px-4 py-2 text-sm text-jgu-red hover:bg-slate-50 font-semibold">Logout</button>
         </div>
       </div>
@@ -370,6 +375,9 @@ function renderLoginArea() {
           <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
         <div id="auth-menu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg py-2 z-50">
+          <button id="menu-profile-btn" class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-semibold">Profil</button>
+          <button id="menu-fav-btn" class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-semibold">Favorite</button>
+          <div class="border-t border-slate-100 my-1"></div>
           <button id="menu-login-btn" class="w-full text-left px-4 py-2 text-sm text-jgu-red hover:bg-slate-50 font-semibold">Login</button>
         </div>
       </div>
@@ -395,18 +403,67 @@ function bindAuthMenu() {
   // menu actions
   const loginItem = document.getElementById('menu-login-btn');
   if (loginItem) loginItem.addEventListener('click', (e) => { e.stopPropagation(); openLoginModal(); menu.classList.add('hidden'); });
+
+  const profileItem = document.getElementById('menu-profile-btn');
+  if (profileItem) profileItem.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menu.classList.add('hidden');
+    if (!isLoggedIn) {
+      openLoginModal();
+    } else {
+      showToast('Membuka profil Anda');
+      // navigate to profile view or page if exists
+      // location.href = 'profile.html';
+    }
+  });
+
+  const favItem = document.getElementById('menu-fav-btn');
+  if (favItem) favItem.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menu.classList.add('hidden');
+    if (!isLoggedIn) {
+      openLoginModal();
+    } else {
+      showToast('Membuka favorite Anda');
+      // location.href = 'favorites.html';
+    }
+  });
   const logoutItem = document.getElementById('menu-logout-btn');
   if (logoutItem) logoutItem.addEventListener('click', (e) => {
     e.stopPropagation();
-    // perform logout
-    isLoggedIn = false;
-    loggedInEmail = '';
-    sessionStorage.removeItem('jgu_is_logged_in');
-    sessionStorage.removeItem('jgu_user_email');
-    renderLoginArea();
-    showToast('Logged out');
+    menu.classList.add('hidden');
+    // open confirmation modal instead of immediate logout
+    openLogoutModal();
   });
 
+
+function openLogoutModal() {
+  if (!logoutModal) return;
+  logoutModal.classList.remove('hidden');
+  requestAnimationFrame(() => logoutModal.classList.add('modal-active'));
+}
+
+function closeLogoutModal() {
+  if (!logoutModal) return;
+  logoutModal.classList.remove('modal-active');
+  setTimeout(() => logoutModal.classList.add('hidden'), 300);
+}
+
+// Expose global handlers as a fallback for inline onclick attributes
+window.onLogoutConfirm = function() {
+  // perform logout
+  isLoggedIn = false;
+  loggedInEmail = '';
+  sessionStorage.removeItem('jgu_is_logged_in');
+  sessionStorage.removeItem('jgu_user_email');
+  renderLoginArea();
+  closeLogoutModal();
+  showToast('Logged out');
+};
+
+window.onLogoutCancel = function() {
+  closeLogoutModal();
+};
   // close on outside click
   document.addEventListener('click', (ev) => {
     if (!menu.classList.contains('hidden')) {
@@ -473,6 +530,33 @@ function setupEventListeners() {
     closeLoginModal();
     showToast(`Welcome back, User (${email})!`);
   });
+
+  // Logout modal buttons
+  if (logoutCancelBtn) {
+    logoutCancelBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeLogoutModal();
+    });
+  }
+  if (logoutConfirmBtn) {
+    logoutConfirmBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      // perform logout
+      isLoggedIn = false;
+      loggedInEmail = '';
+      sessionStorage.removeItem('jgu_is_logged_in');
+      sessionStorage.removeItem('jgu_user_email');
+      renderLoginArea();
+      closeLogoutModal();
+      showToast('Logged out');
+    });
+  }
+
+  if (logoutModal) {
+    logoutModal.addEventListener('click', (e) => {
+      if (e.target === logoutModal) closeLogoutModal();
+    });
+  }
   // Navbar active state + smooth navigation
   const navLinks = document.querySelectorAll('header nav a');
   function setActiveNavByHref(href) {
