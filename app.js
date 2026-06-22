@@ -404,38 +404,68 @@ function setupEventListeners() {
     closeLoginModal();
     showToast(`Welcome back, User (${email})!`);
   });
-  // Smooth in-page navigation with slide animation
-  const navLinks = document.querySelectorAll('header nav a[href^="#"], header a[href="#"]');
+  // Navbar active state + smooth navigation
+  const navLinks = document.querySelectorAll('header nav a');
+  function setActiveNavByHref(href) {
+    navLinks.forEach(l => {
+      if (l.getAttribute('href') === href) {
+        l.classList.add('active-nav');
+        l.classList.add('text-jgu-red');
+      } else {
+        l.classList.remove('active-nav');
+        l.classList.remove('text-jgu-red');
+      }
+    });
+  }
+
+  // initial active based on location.hash (default to Home '#')
+  const initialHref = location.hash ? location.hash : '#';
+  setActiveNavByHref(initialHref);
+
+  // clicks: set active and scroll with header offset
   navLinks.forEach(link => {
     link.addEventListener('click', (ev) => {
-      const href = link.getAttribute('href');
-      if (!href) return;
-      if (href === '#') {
-        ev.preventDefault();
-        const top = 0;
-        window.scrollTo({ top, behavior: 'smooth' });
-        return;
-      }
+      const href = link.getAttribute('href') || '#';
+      setActiveNavByHref(href);
       if (href.startsWith('#')) {
+        ev.preventDefault();
         const id = href.slice(1);
+        if (href === '#') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
         const target = document.getElementById(id);
         if (!target) return;
-        ev.preventDefault();
         const header = document.querySelector('header');
         const headerHeight = header ? header.offsetHeight : 0;
         const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
-        // trigger slide animation on arrival
         target.classList.remove('slide-in');
-        // force reflow to restart animation
         void target.offsetWidth;
         target.classList.add('slide-in');
-        // remove class after animation ends
         target.addEventListener('animationend', () => {
           target.classList.remove('slide-in');
         }, { once: true });
         window.scrollTo({ top, behavior: 'smooth' });
       }
     });
+  });
+
+  // update active state on back/forward navigation
+  window.addEventListener('hashchange', () => {
+    const href = location.hash || '#';
+    setActiveNavByHref(href);
+    if (href.startsWith('#') && href !== '#') {
+      const id = href.slice(1);
+      const target = document.getElementById(id);
+      if (!target) return;
+      const header = document.querySelector('header');
+      const headerHeight = header ? header.offsetHeight : 0;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+      target.classList.remove('slide-in');
+      void target.offsetWidth;
+      target.classList.add('slide-in');
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
   });
 }
 

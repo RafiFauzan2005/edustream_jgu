@@ -204,3 +204,21 @@ html {
   }
 }
 
+/* Active navbar link styling */
+header nav a.active-nav {
+  color: var(--jgu-red) !important;
+  font-weight: 700;
+  position: relative;
+}
+header nav a.active-nav::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -8px;
+  width: 40%;
+  height: 3px;
+  background: var(--jgu-red);
+  border-radius: 4px;
+}
+
