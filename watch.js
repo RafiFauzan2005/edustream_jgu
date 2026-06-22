@@ -178,6 +178,9 @@ let loginBtn = document.getElementById("login-btn");
 const closeLoginBtn = document.getElementById("close-login");
 const loginForm = document.getElementById("login-form");
 const authArea = document.getElementById("auth-area");
+const logoutModal = document.getElementById('logout-modal');
+const logoutConfirmBtn = document.getElementById('logout-confirm');
+const logoutCancelBtn = document.getElementById('logout-cancel');
 
 // Toast
 const toast = document.getElementById("toast");
@@ -365,8 +368,19 @@ function renderLoginArea() {
           <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
         <div id="auth-menu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg py-2 z-50">
-          <div class="px-4 py-2 text-sm text-jgu-red font-semibold truncate">${loggedInEmail}</div>
-          <button id="menu-logout-btn" class="w-full text-left px-4 py-2 text-sm text-jgu-red hover:bg-slate-50 font-semibold">Logout</button>
+          <button id="menu-profile-btn" class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-semibold">
+            <svg class="w-4 h-4 inline-block mr-2 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A9 9 0 1118.88 6.196 9 9 0 015.12 17.804zM15 11a3 3 0 11-6 0 3 3 0 016 0zM12 14v2"></path></svg>
+            Profil
+          </button>
+          <button id="menu-fav-btn" class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-semibold">
+            <svg class="w-4 h-4 inline-block mr-2 text-amber-500" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 .587l3.668 7.431L23.6 9.75l-5.6 5.458L19.335 24 12 20.201 4.665 24l1.335-8.792L.4 9.75l7.932-1.732L12 .587z"/></svg>
+            Favorite
+          </button>
+          <div class="border-t border-slate-100 my-1"></div>
+          <button id="menu-logout-btn" class="w-full text-left px-4 py-2 text-sm text-jgu-red hover:bg-slate-50 font-semibold">
+            <svg class="w-4 h-4 inline-block mr-2 text-jgu-red" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4m6 0h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M16 7l-5 5 5 5"/></svg>
+            Logout
+          </button>
         </div>
       </div>
     `;
@@ -379,7 +393,19 @@ function renderLoginArea() {
           <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
         <div id="auth-menu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg py-2 z-50">
-          <button id="menu-login-btn" class="w-full text-left px-4 py-2 text-sm text-jgu-red hover:bg-slate-50 font-semibold">Login</button>
+          <button id="menu-profile-btn" class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-semibold">
+            <svg class="w-4 h-4 inline-block mr-2 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A9 9 0 1118.88 6.196 9 9 0 015.12 17.804zM15 11a3 3 0 11-6 0 3 3 0 016 0zM12 14v2"></path></svg>
+            Profil
+          </button>
+          <button id="menu-fav-btn" class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-semibold">
+            <svg class="w-4 h-4 inline-block mr-2 text-amber-500" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 .587l3.668 7.431L23.6 9.75l-5.6 5.458L19.335 24 12 20.201 4.665 24l1.335-8.792L.4 9.75l7.932-1.732L12 .587z"/></svg>
+            Favorite
+          </button>
+          <div class="border-t border-slate-100 my-1"></div>
+          <button id="menu-login-btn" class="w-full text-left px-4 py-2 text-sm text-jgu-red hover:bg-slate-50 font-semibold">
+            <svg class="w-4 h-4 inline-block mr-2 text-jgu-red" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H3m12 0l-4-4m4 4l-4 4M21 12v6a2 2 0 01-2 2H7"/></svg>
+            Login
+          </button>
         </div>
       </div>
     `;
@@ -402,16 +428,34 @@ function bindAuthMenu() {
 
   const loginItem = document.getElementById('menu-login-btn');
   if (loginItem) loginItem.addEventListener('click', (e) => { e.stopPropagation(); openLoginModal(); menu.classList.add('hidden'); });
+  const profileItem = document.getElementById('menu-profile-btn');
+  if (profileItem) profileItem.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menu.classList.add('hidden');
+    if (!isLoggedIn) {
+      openLoginModal();
+    } else {
+      showToast('Membuka profil Anda');
+    }
+  });
+
+  const favItem = document.getElementById('menu-fav-btn');
+  if (favItem) favItem.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menu.classList.add('hidden');
+    if (!isLoggedIn) {
+      openLoginModal();
+    } else {
+      showToast('Membuka favorite Anda');
+    }
+  });
+
   const logoutItem = document.getElementById('menu-logout-btn');
   if (logoutItem) logoutItem.addEventListener('click', (e) => {
     e.stopPropagation();
-    isLoggedIn = false;
-    loggedInEmail = '';
-    sessionStorage.removeItem('jgu_is_logged_in');
-    sessionStorage.removeItem('jgu_user_email');
-    renderLoginArea();
-    updateCommentFormLock();
-    showToast('Logged out');
+    menu.classList.add('hidden');
+    // open confirmation modal instead of immediate logout
+    openLogoutModal();
   });
 
   document.addEventListener('click', (ev) => {
@@ -421,6 +465,18 @@ function bindAuthMenu() {
       }
     }
   });
+}
+
+function openLogoutModal() {
+  if (!logoutModal) return;
+  logoutModal.classList.remove('hidden');
+  requestAnimationFrame(() => logoutModal.classList.add('modal-active'));
+}
+
+function closeLogoutModal() {
+  if (!logoutModal) return;
+  logoutModal.classList.remove('modal-active');
+  setTimeout(() => logoutModal.classList.add('hidden'), 300);
 }
 
 function updateCommentFormLock() {
@@ -497,6 +553,47 @@ function setupEventListeners() {
     closeLoginModal();
     showToast(`Welcome back, User (${email})!`);
   });
+
+  // Logout modal buttons
+  if (logoutCancelBtn) {
+    logoutCancelBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeLogoutModal();
+    });
+  }
+  if (logoutConfirmBtn) {
+    logoutConfirmBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      // perform logout
+      isLoggedIn = false;
+      loggedInEmail = '';
+      sessionStorage.removeItem('jgu_is_logged_in');
+      sessionStorage.removeItem('jgu_user_email');
+      renderLoginArea();
+      updateCommentFormLock();
+      closeLogoutModal();
+      showToast('Logged out');
+    });
+  }
+
+  if (logoutModal) {
+    logoutModal.addEventListener('click', (e) => {
+      if (e.target === logoutModal) closeLogoutModal();
+    });
+  }
+
+  // expose global fallbacks
+  window.onLogoutConfirm = function() {
+    isLoggedIn = false;
+    loggedInEmail = '';
+    sessionStorage.removeItem('jgu_is_logged_in');
+    sessionStorage.removeItem('jgu_user_email');
+    renderLoginArea();
+    updateCommentFormLock();
+    closeLogoutModal();
+    showToast('Logged out');
+  };
+  window.onLogoutCancel = function() { closeLogoutModal(); };
 }
 
 // Run script on DOM load
