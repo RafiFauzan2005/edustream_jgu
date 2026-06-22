@@ -404,6 +404,39 @@ function setupEventListeners() {
     closeLoginModal();
     showToast(`Welcome back, User (${email})!`);
   });
+  // Smooth in-page navigation with slide animation
+  const navLinks = document.querySelectorAll('header nav a[href^="#"], header a[href="#"]');
+  navLinks.forEach(link => {
+    link.addEventListener('click', (ev) => {
+      const href = link.getAttribute('href');
+      if (!href) return;
+      if (href === '#') {
+        ev.preventDefault();
+        const top = 0;
+        window.scrollTo({ top, behavior: 'smooth' });
+        return;
+      }
+      if (href.startsWith('#')) {
+        const id = href.slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        ev.preventDefault();
+        const header = document.querySelector('header');
+        const headerHeight = header ? header.offsetHeight : 0;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+        // trigger slide animation on arrival
+        target.classList.remove('slide-in');
+        // force reflow to restart animation
+        void target.offsetWidth;
+        target.classList.add('slide-in');
+        // remove class after animation ends
+        target.addEventListener('animationend', () => {
+          target.classList.remove('slide-in');
+        }, { once: true });
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
 }
 
 // Run application on load
