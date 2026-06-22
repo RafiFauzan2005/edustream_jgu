@@ -161,14 +161,11 @@ const videos = [
 // App State
 let activeCategory = "All";
 let searchQuery = "";
-let selectedFormat = "Semua Format";
-let selectedResolution = "Semua Resolusi";
+let isLoggedIn = sessionStorage.getItem("jgu_is_logged_in") === "true";
+let loggedInEmail = sessionStorage.getItem("jgu_user_email") || "";
 
 // DOM Elements
 const searchInput = document.getElementById("search-input");
-const formatSelect = document.getElementById("format-select");
-const resolutionSelect = document.getElementById("resolution-select");
-const resetFilterBtn = document.getElementById("reset-filter");
 const categoryContainer = document.getElementById("category-container");
 const recentGrid = document.getElementById("recent-grid");
 const allGrid = document.getElementById("all-grid");
@@ -232,17 +229,7 @@ function getFilteredVideos() {
       return false;
     }
     
-    // 2. Format Filter
-    if (selectedFormat !== "Semua Format" && video.format !== selectedFormat) {
-      return false;
-    }
-    
-    // 3. Resolution Filter
-    if (selectedResolution !== "Semua Resolusi" && video.resolution !== selectedResolution) {
-      return false;
-    }
-    
-    // 4. Search query matching Title, Lecturer, Category, Format, or Resolution
+    // 2. Search query matching Title, Lecturer, Category, Format, or Resolution
     if (searchQuery.trim() !== "") {
       const query = searchQuery.toLowerCase();
       const matchTitle = video.title.toLowerCase().includes(query);
@@ -359,82 +346,62 @@ function showToast(message) {
   }, 3000);
 }
 
+function updateLoginButton() {
+  if (!loginBtn) return;
+  loginBtn.textContent = isLoggedIn ? "Sudah Login" : "Login";
+}
+
+function openLoginModal() {
+  if (!loginModal) return;
+  loginModal.classList.remove("hidden");
+  requestAnimationFrame(() => {
+    loginModal.classList.add("modal-active");
+  });
+}
+
+function closeLoginModal() {
+  if (!loginModal) return;
+  loginModal.classList.remove("modal-active");
+  setTimeout(() => {
+    loginModal.classList.add("hidden");
+  }, 300);
+}
+
 // Event Listeners Setup
 function setupEventListeners() {
+  updateLoginButton();
+
   // Real-time Search Input
   searchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value;
     renderVideos();
   });
 
-  // Dropdown format filter
-  formatSelect.addEventListener("change", (e) => {
-    selectedFormat = e.target.value;
-    renderVideos();
-  });
-
-  // Dropdown resolution filter
-  resolutionSelect.addEventListener("change", (e) => {
-    selectedResolution = e.target.value;
-    renderVideos();
-  });
-
-  // Reset Filters Button
-  resetFilterBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    
-    // Clear variables
-    activeCategory = "All";
-    searchQuery = "";
-    selectedFormat = "Semua Format";
-    selectedResolution = "Semua Resolusi";
-    
-    // Reset DOM elements
-    searchInput.value = "";
-    formatSelect.value = "Semua Format";
-    resolutionSelect.value = "Semua Resolusi";
-    
-    // Rerender layout
-    renderCategories();
-    renderVideos();
-    
-    showToast("Filters has been reset successfully!");
-  });
-
-
-
   // Login Modal Events
   loginBtn.addEventListener("click", () => {
-    loginModal.classList.remove("hidden");
-    setTimeout(() => {
-      loginModal.classList.add("modal-active");
-    }, 50);
+    openLoginModal();
   });
 
   closeLoginBtn.addEventListener("click", () => {
-    loginModal.classList.remove("modal-active");
-    setTimeout(() => {
-      loginModal.classList.add("hidden");
-    }, 300);
+    closeLoginModal();
   });
 
   loginModal.addEventListener("click", (e) => {
     if (e.target === loginModal) {
-      loginModal.classList.remove("modal-active");
-      setTimeout(() => {
-        loginModal.classList.add("hidden");
-      }, 300);
+      closeLoginModal();
     }
   });
 
   loginForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    loginModal.classList.remove("modal-active");
-    setTimeout(() => {
-      loginModal.classList.add("hidden");
-    }, 300);
-    
+
     const email = document.getElementById("login-email").value;
+    isLoggedIn = true;
+    loggedInEmail = email;
+    sessionStorage.setItem("jgu_is_logged_in", "true");
+    sessionStorage.setItem("jgu_user_email", loggedInEmail);
+    updateLoginButton();
+    closeLoginModal();
     showToast(`Welcome back, User (${email})!`);
   });
 }

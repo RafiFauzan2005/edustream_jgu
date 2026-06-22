@@ -149,6 +149,8 @@ const videos = [
 // Active Video State
 let activeVideo = null;
 let videoComments = [];
+let isLoggedIn = sessionStorage.getItem("jgu_is_logged_in") === "true";
+let loggedInEmail = sessionStorage.getItem("jgu_user_email") || "";
 
 // DOM Elements
 const videoPlayer = document.getElementById("video-player");
@@ -337,10 +339,46 @@ function showToast(message) {
   }, 3000);
 }
 
+function openLoginModal() {
+  if (!loginModal) return;
+  loginModal.classList.remove("hidden");
+  requestAnimationFrame(() => {
+    loginModal.classList.add("modal-active");
+  });
+}
+
+function closeLoginModal() {
+  if (!loginModal) return;
+  loginModal.classList.remove("modal-active");
+  setTimeout(() => {
+    loginModal.classList.add("hidden");
+  }, 300);
+}
+
+function updateLoginButton() {
+  if (!loginBtn) return;
+  loginBtn.textContent = isLoggedIn ? "Sudah Login" : "Login";
+}
+
+function updateCommentFormLock() {
+  if (!commentTextInput) return;
+  commentTextInput.readOnly = !isLoggedIn;
+  commentTextInput.placeholder = isLoggedIn ? "Tulis komentar..." : "Login untuk menulis komentar...";
+}
+
 // Set up action listeners
 function setupEventListeners() {
+  updateLoginButton();
+  updateCommentFormLock();
+
   commentForm.addEventListener("submit", (e) => {
     e.preventDefault();
+
+    if (!isLoggedIn) {
+      openLoginModal();
+      showToast("Silakan login terlebih dahulu untuk mengirim komentar.");
+      return;
+    }
 
     const text = commentTextInput.value.trim();
 
@@ -365,38 +403,39 @@ function setupEventListeners() {
     showToast("Komentar berhasil diposting!");
   });
 
+  commentTextInput.addEventListener("focus", () => {
+    if (!isLoggedIn) {
+      commentTextInput.blur();
+      openLoginModal();
+      showToast("Silakan login terlebih dahulu untuk mengirim komentar.");
+    }
+  });
+
   // Login Modal Events
   loginBtn.addEventListener("click", () => {
-    loginModal.classList.remove("hidden");
-    setTimeout(() => {
-      loginModal.classList.add("modal-active");
-    }, 50);
+    openLoginModal();
   });
 
   closeLoginBtn.addEventListener("click", () => {
-    loginModal.classList.remove("modal-active");
-    setTimeout(() => {
-      loginModal.classList.add("hidden");
-    }, 300);
+    closeLoginModal();
   });
 
   loginModal.addEventListener("click", (e) => {
     if (e.target === loginModal) {
-      loginModal.classList.remove("modal-active");
-      setTimeout(() => {
-        loginModal.classList.add("hidden");
-      }, 300);
+      closeLoginModal();
     }
   });
 
   loginForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    loginModal.classList.remove("modal-active");
-    setTimeout(() => {
-      loginModal.classList.add("hidden");
-    }, 300);
-    
+
     const email = document.getElementById("login-email").value;
+    isLoggedIn = true;
+    loggedInEmail = email;
+    sessionStorage.setItem("jgu_is_logged_in", "true");
+    sessionStorage.setItem("jgu_user_email", loggedInEmail);
+    updateLoginButton();
+    closeLoginModal();
     showToast(`Welcome back, User (${email})!`);
   });
 }
