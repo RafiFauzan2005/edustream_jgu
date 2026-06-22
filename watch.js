@@ -218,6 +218,33 @@ function initWatchPage() {
 
   // Setup listeners
   setupEventListeners();
+  // sync comments column height with video preview
+  syncCommentsColumnHeight();
+  window.addEventListener('resize', syncCommentsColumnHeight);
+}
+
+// Make the comments card height match the video preview height
+function syncCommentsColumnHeight() {
+  const videoFrame = document.querySelector('.aspect-video');
+  const commentsCard = document.getElementById('comments-card');
+  const commentsListEl = document.getElementById('comments-list');
+  if (!videoFrame || !commentsCard) return;
+  const height = videoFrame.offsetHeight;
+  // set the card height to match video preview
+  commentsCard.style.height = `${height}px`;
+
+  // compute available space inside card for the scrollable list
+  if (commentsListEl) {
+    const cardStyle = window.getComputedStyle(commentsCard);
+    const paddingTop = parseFloat(cardStyle.paddingTop) || 0;
+    const paddingBottom = parseFloat(cardStyle.paddingBottom) || 0;
+    const header = document.getElementById('comments-title-text');
+    const form = document.getElementById('comment-form');
+    const headerH = header ? header.offsetHeight : 0;
+    const formH = form ? form.offsetHeight : 0;
+    const available = height - (paddingTop + paddingBottom) - headerH - formH - 16; // small gap
+    commentsListEl.style.maxHeight = `${Math.max(100, available)}px`;
+  }
 }
 
 // Render Main Video details
