@@ -271,7 +271,12 @@ function getFilteredVideos() {
       const matchCategory = video.category.toLowerCase().includes(query);
       const matchFormat = video.format.toLowerCase().includes(query);
       const matchResolution = video.resolution.toLowerCase().includes(query);
-      return matchTitle || matchLecturer || matchCategory || matchFormat || matchResolution;
+      const matchUpload = (video.uploadDate || '').toString().toLowerCase().includes(query);
+      const matchAccess = (video.access || '').toString().toLowerCase().includes(query);
+      const kwStr = (Array.isArray(video.keywords) ? video.keywords.join(' ') : (video.keywords || '')).toLowerCase();
+      const tagStr = (Array.isArray(video.tags) ? video.tags.join(' ') : (video.tags || '')).toLowerCase();
+      const matchKeywords = kwStr.includes(query) || tagStr.includes(query);
+      return matchTitle || matchLecturer || matchCategory || matchFormat || matchResolution || matchUpload || matchAccess || matchKeywords;
     }
     
     return true;

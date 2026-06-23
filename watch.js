@@ -11,6 +11,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
     description: "Pertemuan perdana mata kuliah Sistem Multimedia. Membahas fundamental dari teks, audio, gambar, video, dan bagaimana elemen tersebut diintegrasikan dalam sistem digital modern serta tantangan transmisi datanya."
+    ,
+    uploadDate: "2024-08-01",
+    keywords: ["multimedia","sistem multimedia","pengantar","audio","video","pengenalan","media","digital"],
+    access: "Public"
   },
   {
     id: 2,
@@ -23,6 +27,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
     description: "Mempelajari algoritma kompresi lossless dan lossy pada file audio dan video, termasuk penjelasan format standar seperti MP3, AAC, H.264, H.265, dan WebM serta teknik encoding bandwidth-efficient."
+    ,
+    uploadDate: "2024-07-20",
+    keywords: ["kompresi","audio","video","codec","h264","h265","bandwidth","encoding"],
+    access: "Public"
   },
   {
     id: 3,
@@ -35,6 +43,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     description: "Pengantar dasar Artificial Intelligence dengan fokus pada Machine Learning. Menjelaskan perbedaan Supervised, Unsupervised, dan Reinforcement Learning, serta contoh penerapannya dalam kehidupan sehari-hari."
+    ,
+    uploadDate: "2024-06-10",
+    keywords: ["machine learning","ai","supervised","unsupervised","classification","regression","model","python"],
+    access: "Public"
   },
   {
     id: 4,
@@ -47,6 +59,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
     description: "Pembahasan mendalam mengenai Artificial Neural Networks (ANN). Menelusuri proses feedforward, backpropagation, activation functions, optimasi loss, dan implementasi arsitektur multi-layer perceptron."
+    ,
+    uploadDate: "2024-05-12",
+    keywords: ["neural networks","deep learning","backpropagation","activation","optimizer","tensorflow","pytorch"],
+    access: "Public"
   },
   {
     id: 5,
@@ -59,6 +75,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
     description: "Panduan praktis merancang database relasional yang efisien. Membahas Entity-Relationship Diagram (ERD), normalisasi 1NF, 2NF, 3NF, BCNF, serta cara merancang primary keys dan foreign keys yang optimal."
+    ,
+    uploadDate: "2024-04-03",
+    keywords: ["database","relational","erd","normalisasi","sql","primary key","foreign key","schema"],
+    access: "Public"
   },
   {
     id: 6,
@@ -71,6 +91,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
     description: "Mempelajari karakteristik arsitektur NoSQL (Document-based, Key-Value, Column-family, Graph) dan bagaimana sistem Big Data memanfaatkan database non-relasional untuk penanganan volume data berskala besar."
+    ,
+    uploadDate: "2024-03-18",
+    keywords: ["NoSQL","big data","document-db","key-value","cassandra","mongodb","hadoop","spark"],
+    access: "Public"
   },
   {
     id: 7,
@@ -83,6 +107,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
     description: "Pengenalan React.js sebagai framework modern web. Mempelajari konsep JSX, Components, Props, State, React Hooks (useState & useEffect), serta cara merancang UI web yang dinamis dan responsive."
+    ,
+    uploadDate: "2024-02-02",
+    keywords: ["react","javascript","frontend","hooks","jsx","components","state","props"],
+    access: "Public"
   },
   {
     id: 8,
@@ -95,6 +123,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
     description: "Mempelajari cara membangun backend service menggunakan Node.js dan Express framework. Membahas arsitektur REST, routing, middleware, request/response cycle, serta integrasi database."
+    ,
+    uploadDate: "2024-01-15",
+    keywords: ["api","nodejs","express","rest","http","routing","middleware","json"],
+    access: "Public"
   },
   {
     id: 9,
@@ -107,6 +139,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     description: "Membedah arsitektur jaringan komputer menggunakan model referensi 7-Layer OSI and model praktis TCP/IP stack. Membahas fungsi masing-masing layer serta protokol utama seperti IP, TCP, UDP, dan HTTP."
+    ,
+    uploadDate: "2023-12-10",
+    keywords: ["networking","osi","tcpip","protocols","ip","tcp","udp","routing"],
+    access: "Public"
   },
   {
     id: 10,
@@ -119,6 +155,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
     description: "Latihan praktis membagi jaringan komputer menggunakan teknik subnetting Classless Inter-Domain Routing (CIDR) dan Variable Length Subnet Mask (VLSM), serta prinsip static & dynamic routing."
+    ,
+    uploadDate: "2023-11-02",
+    keywords: ["subnetting","routing","cidr","vlsm","ip addressing","netmask","allocation","prefix"],
+    access: "Public"
   },
   {
     id: 11,
@@ -131,6 +171,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
     description: "Membahas bagaimana Sistem Operasi menjadwalkan proses dan threads pada CPU. Menelusuri algoritma penjadwalan (FIFO, SJF, Round Robin), concurrency issues, race conditions, dan deadlock."
+    ,
+    uploadDate: "2023-09-25",
+    keywords: ["os","process","threads","scheduling","concurrency","deadlock","mutex","cpu"],
+    access: "Public"
   },
   {
     id: 12,
@@ -143,6 +187,10 @@ const videos = [
     thumbnail: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
     description: "Membedah manajemen memori fisik oleh Sistem Operasi, konsep Virtual Memory, paging, segmentasi, fragmentasi internal/eksternal, serta algoritma page replacement seperti LRU dan FIFO."
+    ,
+    uploadDate: "2023-08-14",
+    keywords: ["memory","virtual memory","paging","lrualg","swapping","allocation","pages","frames"],
+    access: "Public"
   }
 ];
 
@@ -212,6 +260,8 @@ function initWatchPage() {
 
   // render favorite toggle near title
   renderFavoriteToggle();
+  // render metadata panel
+  renderMetadata();
   
   // Render Related Videos sidebar
   renderRelatedVideos();
@@ -294,6 +344,52 @@ function renderVideoDetails() {
   if (videoDuration) videoDuration.textContent = activeVideo.duration;
   if (videoDescription) videoDescription.textContent = activeVideo.description;
   if (videoYear) videoYear.textContent = activeVideo.year || "2025";
+}
+
+// Render metadata fields into the metadata panel and wire toggle
+function renderMetadata() {
+  const panel = document.getElementById('metadata-panel');
+  const btn = document.getElementById('meta-toggle-btn');
+  if (!panel || !btn || !activeVideo) return;
+
+  const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+
+  setText('meta-title', activeVideo.title || '-');
+  setText('meta-lecturer', activeVideo.lecturer || '-');
+  setText('meta-category', activeVideo.category || '-');
+  setText('meta-upload', activeVideo.uploadDate || activeVideo.year || '-');
+  setText('meta-duration', activeVideo.duration || '-');
+  setText('meta-format', activeVideo.format || '-');
+  setText('meta-resolution', activeVideo.resolution || '-');
+  setText('meta-keywords', (activeVideo.keywords && activeVideo.keywords.join(', ')) || (activeVideo.tags && activeVideo.tags.join(', ')) || '-');
+  setText('meta-access', activeVideo.access || 'Public');
+
+  function updateButton() {
+    const icon = document.getElementById('meta-toggle-icon');
+    const labelEl = document.getElementById('meta-toggle-label');
+    if (panel.classList.contains('hidden')) {
+      if (labelEl) labelEl.textContent = 'Tampilkan';
+      if (icon) icon.classList.remove('rotate-180');
+    } else {
+      if (labelEl) labelEl.textContent = 'Sembunyikan';
+      if (icon) icon.classList.add('rotate-180');
+    }
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    panel.classList.toggle('hidden');
+    // small animation
+    if (!panel.classList.contains('hidden')) {
+      panel.classList.add('slide-in');
+      setTimeout(() => panel.classList.remove('slide-in'), 420);
+    }
+    updateButton();
+  });
+
+  // initial state
+  panel.classList.add('hidden');
+  updateButton();
 }
 
 // Favorite toggle for watch page
