@@ -10,7 +10,7 @@ const videos = [
     resolution: "1080p",
     duration: "15:20",
     thumbnail: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=WVHkR3w47pY",
     description: "Pertemuan perdana mata kuliah Sistem Multimedia. Membahas fundamental dari teks, audio, gambar, video, dan bagaimana elemen tersebut diintegrasikan dalam sistem digital modern serta tantangan transmisi datanya.",
     uploadDate: "2024-08-01",
     keywords: ["multimedia","sistem multimedia","pengantar","audio","video","pengenalan","media","digital"],
@@ -26,7 +26,7 @@ const videos = [
     resolution: "720p",
     duration: "22:45",
     thumbnail: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=W8Fj_gUoI_E",
     description: "Mempelajari algoritma kompresi lossless dan lossy pada file audio dan video, termasuk penjelasan format standar seperti MP3, AAC, H.264, H.265, dan WebM serta teknik encoding bandwidth-efficient.",
     uploadDate: "2024-07-20",
     keywords: ["kompresi","audio","video","codec","h264","h265","bandwidth","encoding"],
@@ -42,7 +42,7 @@ const videos = [
     resolution: "1080p",
     duration: "30:10",
     thumbnail: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=IpGxLWOIZy4",
     description: "Pengantar dasar Artificial Intelligence dengan fokus pada Machine Learning. Menjelaskan perbedaan Supervised, Unsupervised, dan Reinforcement Learning, serta contoh penerapannya dalam kehidupan sehari-hari.",
     uploadDate: "2024-06-10",
     keywords: ["machine learning","ai","supervised","unsupervised","classification","regression","model","python"],
@@ -58,7 +58,7 @@ const videos = [
     resolution: "4K",
     duration: "45:30",
     thumbnail: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=aircAruvnKk",
     description: "Pembahasan mendalam mengenai Artificial Neural Networks (ANN). Menelusuri proses feedforward, backpropagation, activation functions, optimasi loss, dan implementasi arsitektur multi-layer perceptron.",
     uploadDate: "2024-05-12",
     keywords: ["neural networks","deep learning","backpropagation","activation","optimizer","tensorflow","pytorch"],
@@ -74,7 +74,7 @@ const videos = [
     resolution: "1080p",
     duration: "20:15",
     thumbnail: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=3cBIkG1wPzo",
     description: "Panduan praktis merancang database relasional yang efisien. Membahas Entity-Relationship Diagram (ERD), normalisasi 1NF, 2NF, 3NF, BCNF, serta cara merancang primary keys dan foreign keys yang optimal.",
     uploadDate: "2024-04-03",
     keywords: ["database","relational","erd","normalisasi","sql","primary key","foreign key","schema"],
@@ -90,7 +90,7 @@ const videos = [
     resolution: "1080p",
     duration: "18:00",
     thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=qI_g07C_Q5I",
     description: "Mempelajari karakteristik arsitektur NoSQL (Document-based, Key-Value, Column-family, Graph) dan bagaimana sistem Big Data memanfaatkan database non-relasional untuk penanganan volume data berskala besar.",
     uploadDate: "2024-03-18",
     keywords: ["NoSQL","big data","document-db","key-value","cassandra","mongodb","hadoop","spark"],
@@ -106,7 +106,7 @@ const videos = [
     resolution: "1080p",
     duration: "35:20",
     thumbnail: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=Ke90Tje7VS0",
     description: "Pengenalan React.js sebagai framework modern web. Mempelajari konsep JSX, Components, Props, State, React Hooks (useState & useEffect), serta cara merancang UI web yang dinamis dan responsive.",
     uploadDate: "2024-02-02",
     keywords: ["react","javascript","frontend","hooks","jsx","components","state","props"],
@@ -122,7 +122,7 @@ const videos = [
     resolution: "720p",
     duration: "28:45",
     thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=vjf774y652I",
     description: "Mempelajari cara membangun backend service menggunakan Node.js dan Express framework. Membahas arsitektur REST, routing, middleware, request/response cycle, serta integrasi database.",
     uploadDate: "2024-01-15",
     keywords: ["api","nodejs","express","rest","http","routing","middleware","json"],
@@ -138,7 +138,7 @@ const videos = [
     resolution: "1080p",
     duration: "25:30",
     thumbnail: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=vv4y_uOneC0",
     description: "Membedah arsitektur jaringan komputer menggunakan model referensi 7-Layer OSI and model praktis TCP/IP stack. Membahas fungsi masing-masing layer serta protokol utama seperti IP, TCP, UDP, dan HTTP.",
     uploadDate: "2023-12-10",
     keywords: ["networking","osi","tcpip","protocols","ip","tcp","udp","routing"],
@@ -154,7 +154,7 @@ const videos = [
     resolution: "480p",
     duration: "19:10",
     thumbnail: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=S7EGm58L5Qk",
     description: "Latihan praktis membagi jaringan komputer menggunakan teknik subnetting Classless Inter-Domain Routing (CIDR) dan Variable Length Subnet Mask (VLSM), serta prinsip static & dynamic routing.",
     uploadDate: "2023-11-02",
     keywords: ["subnetting","routing","cidr","vlsm","ip addressing","netmask","allocation","prefix"],
@@ -170,7 +170,7 @@ const videos = [
     resolution: "1080p",
     duration: "33:00",
     thumbnail: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=4rLW7zg21gI",
     description: "Membahas bagaimana Sistem Operasi menjadwalkan proses and threads pada CPU. Menelusuri algoritma penjadwalan (FIFO, SJF, Round Robin), concurrency issues, race conditions, dan deadlock.",
     uploadDate: "2023-09-25",
     keywords: ["os","process","threads","scheduling","concurrency","deadlock","mutex","cpu"],
@@ -186,7 +186,7 @@ const videos = [
     resolution: "1080p",
     duration: "26:40",
     thumbnail: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=26QPDBe-qAE",
     description: "Membedah manajemen memori fisik oleh Sistem Operasi, konsep Virtual Memory, paging, segmentasi, fragmentasi internal/eksternal, serta algoritma page replacement seperti LRU dan FIFO.",
     uploadDate: "2023-08-14",
     keywords: ["memory","virtual memory","paging","lrualg","swapping","allocation","pages","frames"],
@@ -202,7 +202,7 @@ const videos = [
     resolution: "1080p",
     duration: "18:45",
     thumbnail: "https://images.unsplash.com/photo-1537462715879-360eeb61a0bc?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=5_TlhreepW0",
     description: "Mempelajari hukum termodinamika ke-1 dan ke-2 serta aplikasinya dalam mesin industri.",
     uploadDate: "2024-05-10",
     keywords: ["termodinamika","teknik mesin","mesin","hukum termodinamika","industri"],
@@ -218,7 +218,7 @@ const videos = [
     resolution: "1080p",
     duration: "20:30",
     thumbnail: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=cM-N5N8E6oE",
     description: "Bagaimana merancang lingkungan kerja yang aman dan nyaman berdasarkan antropometri manusia.",
     uploadDate: "2024-06-15",
     keywords: ["ergonomi","rekayasa","teknik industri","kerja","antropometri"],
@@ -234,7 +234,7 @@ const videos = [
     resolution: "1080p",
     duration: "25:15",
     thumbnail: "https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=l_a6aYt99cM",
     description: "Pemahaman sifat fisik tanah dan parameter kekuatannya untuk stabilitas fondasi bangunan.",
     uploadDate: "2024-07-02",
     keywords: ["mekanika tanah","tanah","teknik sipil","fondasi","bangunan"],
@@ -250,7 +250,7 @@ const videos = [
     resolution: "1080p",
     duration: "22:10",
     thumbnail: "https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=9gM_T9y4Kms",
     description: "Analisis dasar hukum Kirchhoff, rangkaian seri-paralel, serta konsep impedansi pada arus bolak-balik.",
     uploadDate: "2024-04-18",
     keywords: ["rangkaian elektrik","elektro","kirchhoff","arus","dc","ac"],
@@ -266,7 +266,7 @@ const videos = [
     resolution: "1080p",
     duration: "16:50",
     thumbnail: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=p4vWsc6Lp40",
     description: "Konsep time value of money, analisis rasio keuangan, serta perencanaan modal bagi perusahaan.",
     uploadDate: "2024-03-25",
     keywords: ["keuangan","manajemen","modal","perusahaan","rasio keuangan"],
@@ -282,7 +282,7 @@ const videos = [
     resolution: "1080p",
     duration: "19:20",
     thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=h93U_S2d9rM",
     description: "Pemanfaatan SEO, SEM, social media marketing, dan analytics untuk meningkatkan penjualan produk digital.",
     uploadDate: "2024-02-12",
     keywords: ["digital marketing","marketing","bisnis","digital","seo","sem"],
@@ -298,7 +298,7 @@ const videos = [
     resolution: "1080p",
     duration: "21:30",
     thumbnail: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    videoUrl: "https://www.youtube.com/watch?v=KzK9F2x1uOQ",
     description: "Dasar-dasar absorpsi, distribusi, metabolisme, dan ekskresi obat dalam tubuh manusia.",
     uploadDate: "2024-01-22",
     keywords: ["farmakologi","obat","farmasi","absorpsi","metabolisme"],
@@ -456,9 +456,50 @@ function syncCommentsColumnHeight() {
   }
 }
 
+// Helper to extract YouTube video ID and return embed URL
+function getYouTubeEmbedUrl(url) {
+  if (!url) return "";
+  let videoId = "";
+  if (url.includes("youtube.com/watch")) {
+    try {
+      const urlObj = new URL(url);
+      videoId = urlObj.searchParams.get("v");
+    } catch (e) {
+      const match = url.match(/[?&]v=([^&#]+)/);
+      if (match) videoId = match[1];
+    }
+  } else if (url.includes("youtu.be/")) {
+    const parts = url.split("/");
+    videoId = parts[parts.length - 1].split("?")[0];
+  } else if (url.includes("youtube.com/embed/")) {
+    const parts = url.split("/");
+    videoId = parts[parts.length - 1].split("?")[0];
+  }
+  
+  if (videoId) {
+    return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+  }
+  return url;
+}
+
+function isYouTubeUrl(url) {
+  if (!url) return false;
+  return url.includes("youtube.com") || url.includes("youtu.be");
+}
+
 // Render Main Video details
 function renderVideoDetails() {
-  if (videoPlayer) videoPlayer.src = activeVideo.videoUrl;
+  const container = document.getElementById("video-player-container");
+  if (container && activeVideo && activeVideo.videoUrl) {
+    if (isYouTubeUrl(activeVideo.videoUrl)) {
+      const embedUrl = getYouTubeEmbedUrl(activeVideo.videoUrl);
+      container.innerHTML = `<iframe id="video-player" class="w-full h-full border-0" src="${embedUrl}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    } else {
+      container.innerHTML = `<video id="video-player" controls class="w-full h-full object-contain" autoplay src="${activeVideo.videoUrl}"></video>`;
+    }
+  } else if (videoPlayer) {
+    videoPlayer.src = activeVideo.videoUrl;
+  }
   if (videoTitle) videoTitle.textContent = activeVideo.title;
   if (videoLecturer) videoLecturer.textContent = activeVideo.lecturer;
   if (videoProdi) videoProdi.textContent = activeVideo.prodi || "-";
