@@ -252,6 +252,16 @@ function initWatchPage() {
     return;
   }
 
+  // Normalize and defensive-fill common metadata fields to avoid missing-value rendering
+  activeVideo.keywords = Array.isArray(activeVideo.keywords)
+    ? activeVideo.keywords
+    : (Array.isArray(activeVideo.tags) ? activeVideo.tags : []);
+  activeVideo.uploadDate = activeVideo.uploadDate || activeVideo.year || '-';
+  activeVideo.access = activeVideo.access || 'Public';
+  if (!activeVideo.title) activeVideo.title = '-';
+  // Helpful debug trace when a video appears to have missing metadata
+  try { console.debug('initWatchPage activeVideo:', JSON.parse(JSON.stringify(activeVideo))); } catch (e) { /* ignore */ }
+
   // Set page metadata dynamically for SEO
   document.title = `${activeVideo.title} - JGU Video Repository`;
 
@@ -361,7 +371,17 @@ function renderMetadata() {
   setText('meta-duration', activeVideo.duration || '-');
   setText('meta-format', activeVideo.format || '-');
   setText('meta-resolution', activeVideo.resolution || '-');
-  setText('meta-keywords', (activeVideo.keywords && activeVideo.keywords.join(', ')) || (activeVideo.tags && activeVideo.tags.join(', ')) || '-');
+  // Render keywords as chips so they're visible and searchable
+  const kwEl = document.getElementById('meta-keywords');
+  if (kwEl) {
+    if (Array.isArray(activeVideo.keywords) && activeVideo.keywords.length > 0) {
+      kwEl.innerHTML = activeVideo.keywords.map(k => `<button type="button" class="inline-block text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded mr-1 mb-1 keyword-chip" data-keyword="${(k+'').replace(/"/g,'&quot;')}">${k}</button>`).join('');
+    } else if (Array.isArray(activeVideo.tags) && activeVideo.tags.length > 0) {
+      kwEl.innerHTML = activeVideo.tags.map(k => `<button type="button" class="inline-block text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded mr-1 mb-1 keyword-chip" data-keyword="${(k+'').replace(/"/g,'&quot;')}">${k}</button>`).join('');
+    } else {
+      kwEl.textContent = '-';
+    }
+  }
   setText('meta-access', activeVideo.access || 'Public');
 
   function updateButton() {
