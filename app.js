@@ -618,12 +618,16 @@ function createVideoCardHTML(video) {
             ${video.title}
           </h3>
           
-          <!-- Lecturer Details -->
-          <div class="flex items-center text-slate-500 text-sm mb-4">
-            <svg class="w-4 h-4 mr-1.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-            </svg>
-            <span>${video.lecturer}</span>
+          <!-- Lecturer & Jurusan Details -->
+          <div class="flex items-center text-slate-500 text-sm mb-4 flex-wrap gap-y-1">
+            <div class="flex items-center">
+              <svg class="w-4 h-4 mr-1.5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+              <span>${video.lecturer}</span>
+            </div>
+            <span class="mx-2 text-slate-300">•</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 bg-rose-50 text-rose-600 rounded-md border border-rose-100">${video.prodi}</span>
           </div>
         </div>
         

@@ -313,7 +313,7 @@
           <img src="${v.thumbnail}" alt="${escapeHtml(v.title)}" class="w-28 h-16 object-cover rounded-md flex-shrink-0">
           <div class="flex-1">
             <div class="text-sm font-semibold text-slate-900">${escapeHtml(v.title)}</div>
-            <div class="text-xs text-slate-500 mt-1">${escapeHtml(v.lecturer)} • ${escapeHtml(v.duration)}</div>
+            <div class="text-xs text-slate-500 mt-1">${escapeHtml(v.lecturer)} • ${escapeHtml(v.prodi)} • ${escapeHtml(v.duration)}</div>
           </div>
         </a>
         <div class="flex-shrink-0">

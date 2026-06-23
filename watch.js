@@ -610,9 +610,14 @@ function renderRelatedVideos() {
           <div class="text-[10px] text-slate-500 font-semibold">
             ${video.lecturer}
           </div>
-          <span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-bold px-1.5 py-0.5 rounded">
-            ${video.resolution}
-          </span>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-bold px-1.5 py-0.5 rounded">
+              ${video.resolution}
+            </span>
+            <span class="inline-block bg-rose-50 text-rose-600 text-[9px] font-semibold px-1.5 py-0.5 rounded">
+              ${video.prodi}
+            </span>
+          </div>
         </div>
       </div>
     </a>

@@ -268,15 +268,19 @@
             watchedListEl.innerHTML = '<div class="text-sm text-slate-500">Belum ada riwayat tontonan.</div>';
             return;
           }
-          watchedListEl.innerHTML = list.slice(0,12).map(v => `
-            <a href="watch.html?id=${v.id}" class="group flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm hover:shadow-md transition">
-              <img src="${v.thumbnail}" alt="${escapeHtml(v.title)}" class="w-20 h-12 object-cover rounded-md flex-shrink-0">
-              <div class="flex-1">
-                <div class="text-sm font-semibold text-slate-900">${escapeHtml(v.title)}</div>
-                <div class="text-xs text-slate-500 mt-1">Terakhir ditonton: ${timeAgo(v.watchedAt)}</div>
-              </div>
-            </a>
-          `).join('');
+          watchedListEl.innerHTML = list.slice(0,12).map(v => {
+            const fullVideo = typeof videos !== 'undefined' ? videos.find(item => item.id === v.id) : null;
+            const prodiText = fullVideo ? ` • ${escapeHtml(fullVideo.prodi)}` : '';
+            return `
+              <a href="watch.html?id=${v.id}" class="group flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm hover:shadow-md transition">
+                <img src="${v.thumbnail}" alt="${escapeHtml(v.title)}" class="w-20 h-12 object-cover rounded-md flex-shrink-0">
+                <div class="flex-1">
+                  <div class="text-sm font-semibold text-slate-900">${escapeHtml(v.title)}</div>
+                  <div class="text-xs text-slate-500 mt-1">Terakhir ditonton: ${timeAgo(v.watchedAt)}${prodiText}</div>
+                </div>
+              </a>
+            `;
+          }).join('');
         }
 
         function timeAgo(ts) {
