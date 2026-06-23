@@ -381,6 +381,15 @@ function renderMetadata() {
     } else {
       kwEl.textContent = '-';
     }
+    // Make keyword chips navigate to index search
+    kwEl.querySelectorAll('.keyword-chip').forEach(chip => {
+      chip.addEventListener('click', (e) => {
+        const kw = chip.getAttribute('data-keyword') || chip.textContent;
+        const href = `index.html?q=${encodeURIComponent(kw)}`;
+        // navigate to homepage search results for the clicked keyword
+        window.location.href = href;
+      });
+    });
   }
   setText('meta-access', activeVideo.access || 'Public');
 
