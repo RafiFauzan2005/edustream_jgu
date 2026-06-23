@@ -213,6 +213,9 @@ function initWatchPage() {
   // Render Related Videos sidebar
   renderRelatedVideos();
 
+  // record watch history for this video
+  addToWatchHistory(activeVideo);
+
   // Load and render comments from localstorage or initialize mocks
   loadComments(videoId);
 
@@ -221,6 +224,36 @@ function initWatchPage() {
   // sync comments column height with video preview
   syncCommentsColumnHeight();
   window.addEventListener('resize', syncCommentsColumnHeight);
+}
+
+// Watch history helpers (stored in localStorage:jgu_watch_history)
+function getWatchHistory() {
+  try {
+    const raw = localStorage.getItem('jgu_watch_history');
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveWatchHistory(list) {
+  try {
+    localStorage.setItem('jgu_watch_history', JSON.stringify(list));
+  } catch (e) {
+    // ignore quota errors
+  }
+}
+
+function addToWatchHistory(video) {
+  if (!video || !video.id) return;
+  const list = getWatchHistory();
+  // remove existing entry if present
+  const filtered = list.filter(v => v.id !== video.id);
+  // add to front
+  filtered.unshift({ id: video.id, title: video.title, thumbnail: video.thumbnail, watchedAt: Date.now() });
+  // limit to 20 items
+  const limited = filtered.slice(0, 20);
+  saveWatchHistory(limited);
 }
 
 // Make the comments card height match the video preview height

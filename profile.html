@@ -93,6 +93,12 @@
         </div>
       </div>
     </div>
+  
+    <!-- Watched History -->
+    <section id="watched-section" class="mt-6">
+      <h2 class="text-lg font-bold text-slate-900">Video yang Pernah Ditonton</h2>
+      <div id="watched-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4"></div>
+    </section>
   </main>
 
   <!-- LOGIN MODAL (copied) -->
@@ -248,6 +254,44 @@
             });
           }
         }
+
+        // render watched history
+        const watchedListEl = document.getElementById('watched-list');
+        function getWatchHistory() {
+          try { return JSON.parse(localStorage.getItem('jgu_watch_history') || '[]'); } catch(e) { return []; }
+        }
+        function renderWatched() {
+          if (!watchedListEl) return;
+          const list = getWatchHistory();
+          if (!list || list.length === 0) {
+            watchedListEl.innerHTML = '<div class="text-sm text-slate-500">Belum ada riwayat tontonan.</div>';
+            return;
+          }
+          watchedListEl.innerHTML = list.slice(0,12).map(v => `
+            <a href="watch.html?id=${v.id}" class="group flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm hover:shadow-md transition">
+              <img src="${v.thumbnail}" alt="${escapeHtml(v.title)}" class="w-20 h-12 object-cover rounded-md flex-shrink-0">
+              <div class="flex-1">
+                <div class="text-sm font-semibold text-slate-900">${escapeHtml(v.title)}</div>
+                <div class="text-xs text-slate-500 mt-1">Terakhir ditonton: ${timeAgo(v.watchedAt)}</div>
+              </div>
+            </a>
+          `).join('');
+        }
+
+        function timeAgo(ts) {
+          if (!ts) return '-';
+          const diff = Math.floor((Date.now() - ts) / 1000);
+          if (diff < 60) return `${diff}s lalu`;
+          if (diff < 3600) return `${Math.floor(diff/60)}m lalu`;
+          if (diff < 86400) return `${Math.floor(diff/3600)}j lalu`;
+          return `${Math.floor(diff/86400)} hari lalu`;
+        }
+
+        function escapeHtml(str) {
+          return String(str).replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[m];});
+        }
+
+        renderWatched();
       }
 
       if (document.readyState === 'loading') {
