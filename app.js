@@ -5,6 +5,7 @@ const videos = [
     title: "Pengantar Multimedia System",
     lecturer: "Dr. Andi",
     category: "Multimedia System",
+    prodi: "Teknik Informatika",
     format: "MP4",
     resolution: "1080p",
     duration: "15:20",
@@ -21,6 +22,7 @@ const videos = [
     title: "Kompresi Audio & Video",
     lecturer: "Prof. Sarah",
     category: "Multimedia System",
+    prodi: "Teknik Informatika",
     format: "WebM",
     resolution: "720p",
     duration: "22:45",
@@ -37,6 +39,7 @@ const videos = [
     title: "Machine Learning Basics",
     lecturer: "Dr. Budi",
     category: "Artificial Intelligence",
+    prodi: "Teknik Informatika",
     format: "MP4",
     resolution: "1080p",
     duration: "30:10",
@@ -53,6 +56,7 @@ const videos = [
     title: "Neural Networks Deep Dive",
     lecturer: "Dr. Budi",
     category: "Artificial Intelligence",
+    prodi: "Teknik Informatika",
     format: "MKV",
     resolution: "4K",
     duration: "45:30",
@@ -69,6 +73,7 @@ const videos = [
     title: "Relational Database Design",
     lecturer: "Ms. Dewi",
     category: "Database System",
+    prodi: "Teknik Informatika",
     format: "MP4",
     resolution: "1080p",
     duration: "20:15",
@@ -85,6 +90,7 @@ const videos = [
     title: "NoSQL & Big Data Concepts",
     lecturer: "Mr. Eka",
     category: "Database System",
+    prodi: "Teknik Informatika",
     format: "MP4",
     resolution: "1080p",
     duration: "18:00",
@@ -101,6 +107,7 @@ const videos = [
     title: "React.js Fundamentals",
     lecturer: "Mr. Fajar",
     category: "Web Programming",
+    prodi: "Teknik Informatika",
     format: "WebM",
     resolution: "1080p",
     duration: "35:20",
@@ -117,6 +124,7 @@ const videos = [
     title: "RESTful API & Node.js",
     lecturer: "Ms. Gina",
     category: "Web Programming",
+    prodi: "Teknik Informatika",
     format: "MP4",
     resolution: "720p",
     duration: "28:45",
@@ -133,6 +141,7 @@ const videos = [
     title: "OSI Model & TCP/IP",
     lecturer: "Dr. Hadi",
     category: "Computer Network",
+    prodi: "Teknik Informatika",
     format: "MP4",
     resolution: "1080p",
     duration: "25:30",
@@ -149,6 +158,7 @@ const videos = [
     title: "Subnetting & Routing",
     lecturer: "Dr. Hadi",
     category: "Computer Network",
+    prodi: "Teknik Informatika",
     format: "AVI",
     resolution: "480p",
     duration: "19:10",
@@ -165,6 +175,7 @@ const videos = [
     title: "Process Management & Threads",
     lecturer: "Prof. Ira",
     category: "Operating System",
+    prodi: "Teknik Informatika",
     format: "MP4",
     resolution: "1080p",
     duration: "33:00",
@@ -181,6 +192,7 @@ const videos = [
     title: "Memory Allocation & Virtual Memory",
     lecturer: "Prof. Ira",
     category: "Operating System",
+    prodi: "Teknik Informatika",
     format: "MP4",
     resolution: "1080p",
     duration: "26:40",
@@ -191,10 +203,130 @@ const videos = [
     keywords: ["memory","virtual memory","paging","lrualg","swapping","allocation","pages","frames"],
     access: "Public",
     isRecent: false
+  },
+  {
+    id: 13,
+    title: "Dasar Termodinamika Teknik",
+    lecturer: "Dr. Bambang",
+    category: "Termodinamika",
+    prodi: "Teknik Mesin",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "18:45",
+    thumbnail: "https://images.unsplash.com/photo-1537462715879-360eeb61a0bc?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    description: "Mempelajari hukum termodinamika ke-1 dan ke-2 serta aplikasinya dalam mesin industri.",
+    uploadDate: "2024-05-10",
+    keywords: ["termodinamika","teknik mesin","mesin","hukum termodinamika","industri"],
+    access: "Public",
+    isRecent: true
+  },
+  {
+    id: 14,
+    title: "Pengantar Rekayasa Ergonomi",
+    lecturer: "Dr. Rina",
+    category: "Ergonomi",
+    prodi: "Teknik Industri",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "20:30",
+    thumbnail: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    description: "Bagaimana merancang lingkungan kerja yang aman dan nyaman berdasarkan antropometri manusia.",
+    uploadDate: "2024-06-15",
+    keywords: ["ergonomi","rekayasa","teknik industri","kerja","antropometri"],
+    access: "Public",
+    isRecent: true
+  },
+  {
+    id: 15,
+    title: "Pengantar Mekanika Tanah",
+    lecturer: "Dr. Lukman",
+    category: "Mekanika Tanah",
+    prodi: "Teknik Sipil",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "25:15",
+    thumbnail: "https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    description: "Pemahaman sifat fisik tanah dan parameter kekuatannya untuk stabilitas fondasi bangunan.",
+    uploadDate: "2024-07-02",
+    keywords: ["mekanika tanah","tanah","teknik sipil","fondasi","bangunan"],
+    access: "Public",
+    isRecent: true
+  },
+  {
+    id: 16,
+    title: "Analisis Rangkaian DC & AC",
+    lecturer: "Prof. Yusuf",
+    category: "Rangkaian Elektrik",
+    prodi: "Teknik Elektro",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "22:10",
+    thumbnail: "https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    description: "Analisis dasar hukum Kirchhoff, rangkaian seri-paralel, serta konsep impedansi pada arus bolak-balik.",
+    uploadDate: "2024-04-18",
+    keywords: ["rangkaian elektrik","elektro","kirchhoff","arus","dc","ac"],
+    access: "Public",
+    isRecent: false
+  },
+  {
+    id: 17,
+    title: "Prinsip-Prinsip Manajemen Keuangan",
+    lecturer: "Dr. Hani",
+    category: "Manajemen Keuangan",
+    prodi: "Manajemen",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "16:50",
+    thumbnail: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    description: "Konsep time value of money, analisis rasio keuangan, serta perencanaan modal bagi perusahaan.",
+    uploadDate: "2024-03-25",
+    keywords: ["keuangan","manajemen","modal","perusahaan","rasio keuangan"],
+    access: "Public",
+    isRecent: false
+  },
+  {
+    id: 18,
+    title: "Strategi Digital Marketing",
+    lecturer: "Ms. Nia",
+    category: "Digital Marketing",
+    prodi: "Bisnis Digital",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "19:20",
+    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    description: "Pemanfaatan SEO, SEM, social media marketing, dan analytics untuk meningkatkan penjualan produk digital.",
+    uploadDate: "2024-02-12",
+    keywords: ["digital marketing","marketing","bisnis","digital","seo","sem"],
+    access: "Public",
+    isRecent: false
+  },
+  {
+    id: 19,
+    title: "Pengantar Farmakologi Dasar",
+    lecturer: "Dr. Sarah",
+    category: "Farmakologi",
+    prodi: "Farmasi",
+    format: "MP4",
+    resolution: "1080p",
+    duration: "21:30",
+    thumbnail: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=800&q=80",
+    videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    description: "Dasar-dasar absorpsi, distribusi, metabolisme, dan ekskresi obat dalam tubuh manusia.",
+    uploadDate: "2024-01-22",
+    keywords: ["farmakologi","obat","farmasi","absorpsi","metabolisme"],
+    access: "Public",
+    isRecent: false
   }
 ];
 
 // App State
+let activeProdi = "All";
 let activeCategory = "All";
 let searchQuery = "";
 let isLoggedIn = sessionStorage.getItem("jgu_is_logged_in") === "true";
@@ -202,6 +334,8 @@ let loggedInEmail = sessionStorage.getItem("jgu_user_email") || "";
 
 // DOM Elements
 const searchInput = document.getElementById("search-input");
+const prodiContainer = document.getElementById("prodi-container");
+const categoriesSection = document.getElementById("categories-section");
 const categoryContainer = document.getElementById("category-container");
 const recentGrid = document.getElementById("recent-grid");
 const allGrid = document.getElementById("all-grid");
@@ -253,19 +387,55 @@ function clearUserData() {
   } catch (e) { /* ignore */ }
 }
 
-// Categories list
-const categories = [
+// Prodi List & Categories mapping
+const prodiList = [
   "All",
-  "Multimedia System",
-  "Artificial Intelligence",
-  "Database System",
-  "Web Programming",
-  "Computer Network",
-  "Operating System"
+  "Teknik Informatika",
+  "Teknik Mesin",
+  "Teknik Industri",
+  "Teknik Sipil",
+  "Teknik Elektro",
+  "Manajemen",
+  "Bisnis Digital",
+  "Farmasi"
 ];
+
+const prodiCategories = {
+  "Teknik Informatika": [
+    "Multimedia System",
+    "Artificial Intelligence",
+    "Database System",
+    "Web Programming",
+    "Computer Network",
+    "Operating System"
+  ],
+  "Teknik Mesin": [
+    "Termodinamika",
+    "Gambar Teknik"
+  ],
+  "Teknik Industri": [
+    "Ergonomi"
+  ],
+  "Teknik Sipil": [
+    "Mekanika Tanah"
+  ],
+  "Teknik Elektro": [
+    "Rangkaian Elektrik"
+  ],
+  "Manajemen": [
+    "Manajemen Keuangan"
+  ],
+  "Bisnis Digital": [
+    "Digital Marketing"
+  ],
+  "Farmasi": [
+    "Farmakologi"
+  ]
+};
 
 // Initialize Application
 function init() {
+  renderProdi();
   renderCategories();
   // if URL contains a search query param `q`, prefill search and render filtered results
   try {
@@ -281,12 +451,51 @@ function init() {
   setupEventListeners();
 }
 
+// Render Prodi Pills
+function renderProdi() {
+  if (!prodiContainer) return;
+  prodiContainer.innerHTML = "";
+  prodiList.forEach(prodi => {
+    const pill = document.createElement("button");
+    pill.className = `pill-tab px-4 py-2 rounded-full border text-sm font-medium transition-all flex-shrink-0 ${
+      activeProdi === prodi
+        ? "bg-rose-600 text-white border-rose-600 shadow-sm"
+        : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
+    }`;
+    pill.textContent = prodi === "All" ? "Semua Prodi" : prodi;
+    pill.addEventListener("click", () => {
+      activeProdi = prodi;
+      activeCategory = "All";
+      
+      if (activeProdi === "All") {
+        if (categoriesSection) categoriesSection.classList.add("hidden");
+      } else {
+        if (categoriesSection) {
+          categoriesSection.classList.remove("hidden");
+          renderCategories();
+        }
+      }
+      
+      renderProdi();
+      renderVideos();
+    });
+    prodiContainer.appendChild(pill);
+  });
+}
+
 // Render Category Pills
 function renderCategories() {
+  if (!categoryContainer) return;
   categoryContainer.innerHTML = "";
-  categories.forEach(category => {
+  
+  if (activeProdi === "All") {
+    return;
+  }
+  
+  const currentCategories = ["All", ...(prodiCategories[activeProdi] || [])];
+  currentCategories.forEach(category => {
     const pill = document.createElement("button");
-    pill.className = `pill-tab px-4 py-2 rounded-full border text-sm font-medium transition-all ${
+    pill.className = `pill-tab px-4 py-2 rounded-full border text-sm font-medium transition-all flex-shrink-0 ${
       activeCategory === category
         ? "bg-rose-600 text-white border-rose-600 shadow-sm"
         : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
@@ -304,7 +513,12 @@ function renderCategories() {
 // Helper: Match items based on current search & select filters
 function getFilteredVideos() {
   return videos.filter(video => {
-    // 1. Category Filter
+    // 1. Prodi Filter
+    if (activeProdi !== "All" && video.prodi !== activeProdi) {
+      return false;
+    }
+    
+    // 2. Category Filter
     if (activeCategory !== "All" && video.category !== activeCategory) {
       return false;
     }
