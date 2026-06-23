@@ -316,6 +316,7 @@ let loggedInEmail = sessionStorage.getItem("jgu_user_email") || "";
 const videoPlayer = document.getElementById("video-player");
 const videoTitle = document.getElementById("video-title");
 const videoLecturer = document.getElementById("video-lecturer");
+const videoProdi = document.getElementById("video-prodi");
 const videoCategory = document.getElementById("video-category");
 const videoResolution = document.getElementById("video-resolution");
 const videoFormat = document.getElementById("video-format");
@@ -460,6 +461,7 @@ function renderVideoDetails() {
   if (videoPlayer) videoPlayer.src = activeVideo.videoUrl;
   if (videoTitle) videoTitle.textContent = activeVideo.title;
   if (videoLecturer) videoLecturer.textContent = activeVideo.lecturer;
+  if (videoProdi) videoProdi.textContent = activeVideo.prodi || "-";
   if (videoCategory) videoCategory.textContent = activeVideo.category;
   if (videoResolution) videoResolution.textContent = activeVideo.resolution;
   if (videoFormat) videoFormat.textContent = activeVideo.format;
@@ -479,6 +481,7 @@ function renderMetadata() {
   setText('meta-title', activeVideo.title || '-');
   setText('meta-lecturer', activeVideo.lecturer || '-');
   setText('meta-category', activeVideo.category || '-');
+  setText('meta-prodi', activeVideo.prodi || '-');
   setText('meta-upload', activeVideo.uploadDate || activeVideo.year || '-');
   setText('meta-duration', activeVideo.duration || '-');
   setText('meta-format', activeVideo.format || '-');
