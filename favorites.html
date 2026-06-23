@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorite - EduStream JGU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jgu: {
+              red: '#e11d48',
+              'red-hover': '#be123c',
+              navy: '#111827',
+              'navy-light': '#1f2937',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER NAVIGATION (matching index.html) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo JGU -->
+        <a href="index.html" class="flex items-center space-x-3 group">
+          <img src="assets/LOGO%20JGU.png" alt="EduStream JGU Logo" class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+          <span class="text-slate-900 font-extrabold text-xl tracking-tight group-hover:text-jgu-red transition-colors duration-300">
+            Edu<span class="text-jgu-red">Stream</span> JGU
+          </span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8 font-semibold text-slate-600 text-sm">
+          <a href="index.html" class="text-jgu-red hover:text-jgu-red-hover transition-colors">Home</a>
+          <a href="index.html#categories-title" class="hover:text-jgu-red transition-colors">Categories</a>
+          <a href="index.html#all-section" class="hover:text-jgu-red transition-colors">Videos</a>
+          <a href="index.html#about-footer" class="hover:text-jgu-red transition-colors">About</a>
+        </nav>
+
+        <!-- Auth area (kept for script bindings) -->
+        <div class="flex items-center">
+          <div id="auth-area"></div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6">
+    <a href="index.html" class="inline-flex items-center text-sm font-semibold text-slate-500 hover:text-jgu-red transition-colors group">
+      <svg class="w-4 h-4 mr-1.5 transform group-hover:-translate-x-0.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+      </svg>
+      <span>Kembali ke Beranda</span>
+    </a>
+  </div>
+
+  <main class="flex-grow max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6">
+    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200">
+      <h1 class="text-2xl font-extrabold text-slate-900 mb-2">Favorite Saya</h1>
+      <div class="text-sm text-slate-500 mb-4">Video yang Anda tandai sebagai favorite akan muncul di sini.</div>
+      <div class="flex items-center justify-between mb-4">
+        <div class="text-sm text-slate-500">Jumlah Favorite</div>
+        <div id="profile-fav-count" class="text-slate-800 font-semibold">0 video</div>
+      </div>
+
+      <!-- Favorites grid placed inside main container -->
+      <div id="favorites-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2"></div>
+    </div>
+  </main>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+    <div class="toast-msg bg-slate-900 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-xl flex items-center space-x-3">
+      <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      <span id="toast-text">Favorite updated</span>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="fav-delete-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="modal-content bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl p-6 relative space-y-4">
+      <div class="text-center">
+        <h2 class="text-slate-900 font-bold text-lg">Hapus Favorite?</h2>
+        <p class="text-slate-500 text-sm mt-2">Apakah Anda yakin ingin menghapus video ini dari daftar favorite Anda?</p>
+      </div>
+      <div class="flex items-center justify-center space-x-3">
+        <button id="fav-delete-cancel" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold">Batal</button>
+        <button id="fav-delete-confirm" class="px-4 py-2 rounded-xl bg-jgu-red text-white font-bold">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="favorites.js"></script>
+
+  <!-- FOOTER -->
+  <footer id="about-footer" class="bg-jgu-navy text-slate-300 pt-16 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Footer Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        
+        <!-- Column 1: JGU Brand -->
+        <div class="space-y-4">
+          <h3 class="text-white font-extrabold text-lg tracking-tight">JGU Video Repository</h3>
+          <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+            Sistem penyimpanan video perkuliahan terintegrasi. Tugas Final Project Multimedia System.
+          </p>
+        </div>
+
+        <!-- Column 2: Multimedia Concepts -->
+        <div class="space-y-4">
+          <h3 class="text-white font-bold text-base tracking-wide uppercase">Konsep Multimedia</h3>
+          <ul class="space-y-3.5 text-sm text-slate-400">
+            <li class="flex items-center">
+              <svg class="w-4 h-4 mr-2 text-jgu-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+              </svg>
+              <span>Metadata & Indexing</span>
+            </li>
+            <li class="flex items-center">
+              <svg class="w-4 h-4 mr-2 text-jgu-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+              </svg>
+              <span>Cloud Streaming & Bandwidth</span>
+            </li>
+            <li class="flex items-center">
+              <svg class="w-4 h-4 mr-2 text-jgu-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+              <span>Synchronization</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact & Address -->
+        <div class="space-y-4">
+          <h3 class="text-white font-bold text-base tracking-wide uppercase">Kampus</h3>
+          <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+            Grand Depok City. Jl. Boulevard Raya No. 2, Depok
+          </p>
+          <div class="text-sm text-slate-400">
+            Email: <a href="mailto:admin@jgu.ac.id" class="text-jgu-red hover:underline">admin@jgu.ac.id</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Area -->
+      <div class="border-t border-slate-800 pt-8 text-center text-xs text-slate-500 font-medium">
+        © 2026 JGU Video Repository. Built with HTML & Tailwind.
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

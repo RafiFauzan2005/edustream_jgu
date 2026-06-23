@@ -209,6 +209,9 @@ function initWatchPage() {
 
   // Render Video Player and Metadata Details
   renderVideoDetails();
+
+  // render favorite toggle near title
+  renderFavoriteToggle();
   
   // Render Related Videos sidebar
   renderRelatedVideos();
@@ -291,6 +294,52 @@ function renderVideoDetails() {
   if (videoDuration) videoDuration.textContent = activeVideo.duration;
   if (videoDescription) videoDescription.textContent = activeVideo.description;
   if (videoYear) videoYear.textContent = activeVideo.year || "2025";
+}
+
+// Favorite toggle for watch page
+function renderFavoriteToggle() {
+  // insert a button next to the year metadata if possible (keeps alignment with 'tahun')
+  // avoid duplicate
+  if (document.getElementById('watch-fav-btn')) return;
+  const btn = document.createElement('button');
+  btn.id = 'watch-fav-btn';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Toggle favorit');
+  btn.className = 'ml-2 inline-flex items-center gap-2 px-2 py-0.5 rounded-lg bg-white border border-slate-100 text-xs font-semibold fav-star';
+  btn.innerHTML = `<svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 .587l3.668 7.431L23.6 9.75l-5.6 5.458L19.335 24 12 20.201 4.665 24l1.335-8.792L.4 9.75l7.932-1.732L12 .587z"/></svg><span id="watch-fav-label">Tambah Favorite</span>`;
+  // try to place beside the year text for inline alignment
+  const yearEl = document.getElementById('video-year');
+  const yearContainer = yearEl ? yearEl.parentElement : null;
+  if (yearContainer) {
+    yearContainer.insertAdjacentElement('afterend', btn);
+  } else if (videoTitle && videoTitle.parentElement) {
+    videoTitle.insertAdjacentElement('afterend', btn);
+  }
+
+  function update() {
+    const favs = JSON.parse(localStorage.getItem('jgu_favorites') || '[]');
+    const isFav = favs.indexOf(activeVideo.id) !== -1;
+    const svg = btn.querySelector('svg');
+    const label = document.getElementById('watch-fav-label');
+    if (isFav) { svg.classList.remove('text-slate-300'); svg.classList.add('text-amber-500'); if (label) label.textContent = 'Favorit'; }
+    else { svg.classList.remove('text-amber-500'); svg.classList.add('text-slate-300'); if (label) label.textContent = 'Tambah Favorite'; }
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!isLoggedIn) { openLoginModal(); showToast('Login untuk menandai favorite'); return; }
+    const favs = JSON.parse(localStorage.getItem('jgu_favorites') || '[]');
+    const idx = favs.indexOf(activeVideo.id);
+    if (idx === -1) favs.push(activeVideo.id); else favs.splice(idx,1);
+    localStorage.setItem('jgu_favorites', JSON.stringify(favs));
+    update();
+    // animate
+    btn.classList.add('watch-fav-animate');
+    setTimeout(() => btn.classList.remove('watch-fav-animate'), 420);
+    showToast(idx === -1 ? 'Ditambahkan ke favorite' : 'Dihapus dari favorite');
+  });
+
+  update();
 }
 
 // Filter and Render Related Videos
@@ -507,7 +556,8 @@ function bindAuthMenu() {
     if (!isLoggedIn) {
       openLoginModal();
     } else {
-      showToast('Membuka favorite Anda');
+      // navigate to favorites page
+      location.href = 'favorites.html';
     }
   });
 
@@ -538,6 +588,20 @@ function closeLogoutModal() {
   if (!logoutModal) return;
   logoutModal.classList.remove('modal-active');
   setTimeout(() => logoutModal.classList.add('hidden'), 300);
+}
+
+// Clear all user-scoped data on logout (keys starting with 'jgu_')
+function clearUserData() {
+  try {
+    Object.keys(localStorage).forEach(k => {
+      if (k && k.indexOf('jgu_') === 0) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+  try {
+    Object.keys(sessionStorage).forEach(k => {
+      if (k && k.indexOf('jgu_') === 0) sessionStorage.removeItem(k);
+    });
+  } catch (e) {}
 }
 
 function updateCommentFormLock() {
@@ -625,15 +689,15 @@ function setupEventListeners() {
   if (logoutConfirmBtn) {
     logoutConfirmBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      // perform logout
+      // clear user data and perform logout
+      clearUserData();
       isLoggedIn = false;
       loggedInEmail = '';
-      sessionStorage.removeItem('jgu_is_logged_in');
-      sessionStorage.removeItem('jgu_user_email');
       renderLoginArea();
       updateCommentFormLock();
       closeLogoutModal();
       showToast('Logged out');
+      setTimeout(() => { location.href = 'index.html'; }, 350);
     });
   }
 
@@ -645,14 +709,15 @@ function setupEventListeners() {
 
   // expose global fallbacks
   window.onLogoutConfirm = function() {
+    // clear user data and perform logout
+    clearUserData();
     isLoggedIn = false;
     loggedInEmail = '';
-    sessionStorage.removeItem('jgu_is_logged_in');
-    sessionStorage.removeItem('jgu_user_email');
     renderLoginArea();
     updateCommentFormLock();
     closeLogoutModal();
     showToast('Logged out');
+    setTimeout(() => { location.href = 'index.html'; }, 350);
   };
   window.onLogoutCancel = function() { closeLogoutModal(); };
 }

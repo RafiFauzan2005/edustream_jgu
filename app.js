@@ -187,6 +187,36 @@ const logoutCancelBtn = document.getElementById('logout-cancel');
 const toast = document.getElementById("toast");
 const toastMsg = document.getElementById("toast-text");
 
+// Favorites storage key
+const favKey = 'jgu_favorites';
+
+function getFavorites() {
+  try { return JSON.parse(localStorage.getItem(favKey) || '[]'); } catch (e) { return []; }
+}
+function saveFavorites(list) { try { localStorage.setItem(favKey, JSON.stringify(list)); } catch(e){} }
+function isFavorite(id) { return getFavorites().indexOf(id) !== -1; }
+function toggleFavorite(id) {
+  const list = getFavorites();
+  const idx = list.indexOf(id);
+  if (idx === -1) list.push(id); else list.splice(idx,1);
+  saveFavorites(list);
+  return list;
+}
+
+// Clear all user-scoped data on logout (keys starting with 'jgu_')
+function clearUserData() {
+  try {
+    Object.keys(localStorage).forEach(k => {
+      if (k && k.indexOf('jgu_') === 0) localStorage.removeItem(k);
+    });
+  } catch (e) { /* ignore */ }
+  try {
+    Object.keys(sessionStorage).forEach(k => {
+      if (k && k.indexOf('jgu_') === 0) sessionStorage.removeItem(k);
+    });
+  } catch (e) { /* ignore */ }
+}
+
 // Categories list
 const categories = [
   "All",
@@ -280,6 +310,9 @@ function renderVideos() {
   } else {
     allSection.classList.add("hidden");
   }
+
+  // bind favorite buttons after rendering
+  bindFavoriteButtons();
 }
 
 // Generate HTML string for individual video card
@@ -288,6 +321,10 @@ function createVideoCardHTML(video) {
     <a href="watch.html?id=${video.id}&v=2" class="video-card bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer relative">
       <!-- Thumbnail Wrapper -->
       <div class="thumbnail-wrapper relative pt-[56.25%] bg-slate-900">
+        <!-- Favorite Star -->
+        <button type="button" data-id="${video.id}" class="fav-star absolute top-3 right-3 w-9 h-9 rounded-full bg-white/80 flex items-center justify-center shadow-sm hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-slate-300" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 .587l3.668 7.431L23.6 9.75l-5.6 5.458L19.335 24 12 20.201 4.665 24l1.335-8.792L.4 9.75l7.932-1.732L12 .587z"/></svg>
+        </button>
         <img src="${video.thumbnail}" alt="${video.title}" class="thumbnail-img absolute inset-0 w-full h-full object-cover">
         
         <!-- Hover Overlay -->
@@ -339,6 +376,47 @@ function createVideoCardHTML(video) {
       </div>
     </a>
   `;
+}
+
+function bindFavoriteButtons() {
+  document.querySelectorAll('.fav-star').forEach(btn => {
+    const id = Number(btn.getAttribute('data-id'));
+    updateStarUI(btn, id);
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (sessionStorage.getItem('jgu_is_logged_in') !== 'true') {
+        openLoginModal();
+        showToast('Login untuk menandai favorite');
+        return;
+      }
+      const list = toggleFavorite(id);
+      // update all stars for that id
+      document.querySelectorAll(`.fav-star[data-id="${id}"]`).forEach(b => updateStarUI(b, id));
+      // animate star briefly
+      document.querySelectorAll(`.fav-star[data-id="${id}"]`).forEach(b => {
+        b.classList.add('fav-animate');
+        setTimeout(() => b.classList.remove('fav-animate'), 420);
+      });
+      showToast(list.indexOf(id) !== -1 ? 'Ditambahkan ke favorite' : 'Dihapus dari favorite');
+    });
+  });
+}
+
+function updateStarUI(btn, id) {
+  const fav = isFavorite(id);
+  const svg = btn.querySelector('svg');
+  if (!svg) return;
+  if (fav) {
+    svg.classList.remove('text-amber-400');
+    svg.classList.remove('text-slate-300');
+    svg.classList.add('text-amber-500');
+    btn.classList.add('bg-amber-50');
+  } else {
+    svg.classList.remove('text-amber-500');
+    svg.classList.add('text-slate-300');
+    btn.classList.remove('bg-amber-50');
+  }
 }
 
 // Show Toast message
@@ -442,7 +520,7 @@ function bindAuthMenu() {
       openLoginModal();
     } else {
       showToast('Membuka favorite Anda');
-      // location.href = 'favorites.html';
+      location.href = 'favorites.html';
     }
   });
   const logoutItem = document.getElementById('menu-logout-btn');
@@ -469,13 +547,15 @@ function closeLogoutModal() {
 // Expose global handlers as a fallback for inline onclick attributes
 window.onLogoutConfirm = function() {
   // perform logout
+  // clear user data and logout
+  clearUserData();
   isLoggedIn = false;
   loggedInEmail = '';
-  sessionStorage.removeItem('jgu_is_logged_in');
-  sessionStorage.removeItem('jgu_user_email');
   renderLoginArea();
   closeLogoutModal();
   showToast('Logged out');
+  // redirect to home after a short delay to reflect cleared state
+  setTimeout(() => { location.href = 'index.html'; }, 350);
 };
 
 window.onLogoutCancel = function() {
@@ -558,14 +638,14 @@ function setupEventListeners() {
   if (logoutConfirmBtn) {
     logoutConfirmBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      // perform logout
+      // clear user data and perform logout
+      clearUserData();
       isLoggedIn = false;
       loggedInEmail = '';
-      sessionStorage.removeItem('jgu_is_logged_in');
-      sessionStorage.removeItem('jgu_user_email');
       renderLoginArea();
       closeLogoutModal();
       showToast('Logged out');
+      setTimeout(() => { location.href = 'index.html'; }, 350);
     });
   }
 
